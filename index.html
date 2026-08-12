@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regimento Escolar — SEDUC-SP 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-body:#f4f7fc;--bg-card:#ffffff;--bg-sidebar:#0a2f6c;
+  --text-primary:#1e293b;--text-secondary:#475569;--text-light:#94a3b8;
+  --border-color:#e2e8f0;
+  --red:#d32f2f;--red-hover:#b91c1c;
+  --blue:#0a2f6c;--blue-hover:#1a4a7a;
+  --gold:#f9a825;
+  --shadow:0 8px 30px rgba(0,0,0,.08);
+  --radius:28px;--radius-sm:16px;--transition:.25s ease;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+}
+[data-theme="dark"]{
+  --bg-body:#0f172a;--bg-card:#1e293b;--text-primary:#f1f5f9;
+  --text-secondary:#cbd5e1;--text-light:#94a3b8;--border-color:#334155;
+  --shadow:0 8px 30px rgba(0,0,0,.4);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg-body);color:var(--text-primary);
+  transition:background var(--transition),color var(--transition);min-height:100vh;display:flex}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font);border:none;background:none}
+input,select,textarea{font-family:var(--font);font-size:.9rem;background:var(--bg-body);
+  color:var(--text-primary);border:1.5px solid var(--border-color);border-radius:var(--radius-sm);
+  padding:10px 14px;width:100%;transition:border var(--transition),box-shadow var(--transition);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,47,108,.15)}
+textarea{resize:vertical;min-height:70px}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:2.5rem}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-body)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
+
+/* ===== SIDEBAR ===== */
+.sidebar{width:270px;min-height:100vh;background:var(--bg-sidebar);color:#fff;
+  padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  flex-shrink:0;display:flex;flex-direction:column;transition:transform .3s ease;z-index:100}
+.sidebar-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;
+  padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sidebar-brand img{height:42px;background:#fff;border-radius:10px;padding:4px}
+.sidebar-brand h1{font-size:.9rem;font-weight:700;line-height:1.2}
+.sidebar-brand h1 small{font-weight:400;font-size:.65rem;opacity:.7;display:block}
+.sidebar nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.sidebar nav button{display:flex;align-items:center;gap:12px;padding:10px 14px;
+  border-radius:var(--radius-sm);color:rgba(255,255,255,.75);font-weight:500;
+  font-size:.82rem;transition:all var(--transition);width:100%;text-align:left}
+.sidebar nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.sidebar nav button.active{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(211,47,47,.3)}
+.sidebar nav button.done{background:rgba(22,163,74,.2);color:#4ade80}
+.sidebar nav button i{width:20px;text-align:center;font-size:1rem}
+.sidebar-footer{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);
+  font-size:.65rem;opacity:.6;display:flex;flex-direction:column;gap:6px}
+.sidebar-footer .theme-toggle{display:flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,.6);font-size:.75rem;cursor:pointer}
+.sidebar-footer .theme-toggle:hover{color:#fff}
+
+/* ===== MAIN ===== */
+.main{flex:1;padding:24px 32px 40px;max-width:calc(100% - 270px);transition:padding .3s}
+.main-header{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.main-header h2{font-size:1.4rem;font-weight:700;color:var(--text-primary)}
+.main-header h2 i{color:var(--red);margin-right:8px}
+.header-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ===== CARDS ===== */
+.card{background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;
+  box-shadow:var(--shadow);border:1px solid var(--border-color);
+  transition:all var(--transition);margin-bottom:1.8rem}
+.card-title{font-weight:700;font-size:1.05rem;margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:10px;color:var(--text-primary)}
+.card-title i{color:var(--red)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1.2rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-weight:600;font-size:.8rem;margin-bottom:4px;color:var(--text-secondary)}
+.form-group .hint{font-size:.7rem;color:var(--text-light);margin-top:2px}
+.form-group .required{color:var(--red);margin-left:2px}
+
+/* ===== BOTÕES ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;
+  border-radius:60px;font-weight:600;font-size:.82rem;
+  transition:all var(--transition);border:1.5px solid transparent}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+.btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-danger:hover{background:var(--red-hover);border-color:var(--red-hover)}
+.btn-outline{background:transparent;border-color:var(--border-color);color:var(--text-secondary)}
+.btn-outline:hover{background:var(--bg-body)}
+.btn-success{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn-success:hover{background:#15803d}
+.btn-gold{background:var(--gold);color:var(--blue);border-color:var(--gold);font-weight:700}
+.btn-gold:hover{background:#f59f00}
+.btn-sm{padding:4px 12px;font-size:.7rem}
+
+/* ===== CHECKBOX / RADIO ===== */
+.check-grid{display:flex;flex-direction:column;gap:.6rem}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;
+  background:var(--bg-body);border:1.5px solid var(--border-color);
+  border-radius:var(--radius-sm);cursor:pointer;transition:all var(--transition)}
+.check-item:hover{border-color:var(--blue);background:rgba(10,47,108,.03)}
+.check-item.checked{border-color:var(--blue);background:rgba(10,47,108,.06)}
+.check-item input[type=checkbox]{accent-color:var(--blue);margin-top:3px;flex-shrink:0;width:18px;height:18px;cursor:pointer}
+.check-item label{cursor:pointer;font-size:.88rem;line-height:1.4;color:var(--text-primary)}
+.check-item label small{display:block;font-size:.75rem;color:var(--text-light);margin-top:2px}
+.radio-group{display:flex;gap:8px;flex-wrap:wrap}
+.radio-btn{flex:1;min-width:120px;padding:10px 16px;background:var(--bg-body);
+  border:1.5px solid var(--border-color);border-radius:var(--radius-sm);
+  cursor:pointer;text-align:center;font-size:.85rem;color:var(--text-secondary);
+  font-weight:500;transition:all var(--transition)}
+.radio-btn:hover{border-color:var(--blue)}
+.radio-btn.selected{border-color:var(--blue);background:rgba(10,47,108,.08);color:var(--blue);font-weight:700}
+
+/* ===== PROGRESS ===== */
+.progress-bar-track{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));
+  border-radius:20px;transition:width .5s ease}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--blue);color:#fff;
+  font-weight:600;font-size:.82rem;padding:12px 20px;border-radius:var(--radius-sm);
+  opacity:0;transform:translateY(10px);transition:all .3s;z-index:1000;pointer-events:none;
+  box-shadow:0 4px 20px rgba(10,47,108,.3)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ===== GENERATED DOC ===== */
+.doc-output{display:none;margin-top:1rem}
+.doc-output.visible{display:block}
+.doc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.2rem}
+.doc-paper{background:#fff;color:#1a1610;padding:3rem 3.5rem;border-radius:var(--radius-sm);
+  font-family:Georgia,'Times New Roman',serif;line-height:1.75;font-size:.9rem;
+  box-shadow:var(--shadow);max-height:70vh;overflow-y:auto;border:1px solid var(--border-color)}
+.doc-paper h1.doc-title{font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:.3rem;letter-spacing:.05em}
+.doc-paper h1.doc-subtitle{font-size:.75rem;text-align:center;color:#5a554a;
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:2.5rem;padding-bottom:1.5rem;
+  border-bottom:2px solid #e8e2d6}
+.doc-paper h2.doc-titulo{font-size:1.25rem;font-weight:700;text-align:center;
+  margin-top:2.5rem;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.08em}
+.doc-paper h3.doc-capitulo{font-size:1.05rem;font-weight:600;margin-top:1.8rem;margin-bottom:.15rem}
+.doc-paper h4.doc-secao{font-size:.95rem;font-weight:600;font-style:italic;
+  margin-top:1.2rem;margin-bottom:.1rem;color:#8b6914}
+.doc-paper p.artigo{margin:.6rem 0;text-align:justify;text-indent:2rem}
+.doc-paper p.artigo strong{font-weight:700}
+.doc-paper .inciso{margin:.3rem 0 .3rem 2.5rem;text-align:justify}
+.doc-paper .alinea{margin:.2rem 0 .2rem 4rem;text-align:justify}
+.doc-paper .paragrafo{margin:.3rem 0 .3rem 2.5rem;text-align:justify;font-style:italic}
+.doc-paper .sumario-item{margin:.15rem 0;padding-left:1rem;font-size:.82rem;color:#5a554a}
+
+/* ===== STAT ITEMS (inside cards) ===== */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.info-item{background:var(--bg-body);border:1px solid var(--border-color);
+  border-radius:var(--radius-sm);padding:10px 14px}
+.info-item strong{display:block;font-size:.7rem;color:var(--text-light);
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.info-item span{font-size:.9rem;font-weight:600;color:var(--text-primary)}
+
+/* ===== MOBILE ===== */
+.menu-toggle{display:none;background:var(--blue);color:#fff;border:none;
+  padding:8px 14px;border-radius:var(--radius-sm);font-size:1.2rem}
+.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.4);z-index:998}
+.overlay.show{display:block}
+@media(max-width:992px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .sidebar{position:fixed;top:0;left:0;transform:translateX(-100%);
+    width:280px;height:100vh;z-index:999;box-shadow:4px 0 30px rgba(0,0,0,.3)}
+  .sidebar.open{transform:translateX(0)}
+  .main{max-width:100%;padding:16px}
+  .menu-toggle{display:block}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .doc-paper{padding:1.5rem;font-size:.82rem}
+}
+@media print{
+  .sidebar,.menu-toggle,.header-actions,.no-print,.doc-actions{display:none!important}
+  .main{max-width:100%!important;padding:20px!important}
+  .card{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+  body{background:#fff!important}
+  .doc-output.visible{display:block!important}
+  .doc-paper{max-height:none;overflow:visible;box-shadow:none}
+}
+
+/* Util */
+.hidden{display:none!important}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.text-center{text-align:center}
+.mt-1{margin-top:1rem}
+.mb-1{margin-bottom:1rem}
+.tag{display:inline-block;padding:2px 10px;border-radius:40px;font-size:.7rem;font-weight:600}
+.tag-green{background:#dcfce7;color:#166534}
+.tag-red{background:#fee2e2;color:#b91c1c}
+.tag-gold{background:#fef3c7;color:#92400e}
+.tag-blue{background:#dbeafe;color:#1e40af}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .4s ease both}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY (mobile) -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="SEDUC SP" onerror="this.style.display='none'">
+    <h1>Regimento Escolar<small>MODELIZAÇÃO · SEDUC-SP 2026</small></h1>
+  </div>
+  <nav id="sideNav"></nav>
+  <div class="sidebar-footer">
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <i class="fa-solid fa-moon"></i> <span>Alternar tema</span>
+    </div>
+    <span>SEDUC-SP &copy; 2026</span>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main" id="mainArea">
+  <div class="main-header">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-toggle" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h2 id="mainTitle"><i class="fa-solid fa-scale-balanced"></i> Modelização de Regimento</h2>
+    </div>
+    <div class="header-actions">
+      <span class="tag tag-blue" id="headerStep">Etapa 1/11</span>
+    </div>
+  </div>
+  <div id="mainContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== DATA ===== */
+const DATA = {
+  nomeEscola:'',endereco:'',bairro:'',cidade:'Caieiras',uf:'SP',
+  cep:'',telefone:'',email:'',site:'',
+  resolucao:'',dataResolucao:'',publicacaoDOE:'',
+  turnos:[],cursosOferecidos:[],
+  programaIntegral:false,anoIntegral:'',ure:'Caieiras/SP',
+  objetivo1:'Elevar, sistematicamente, a qualidade de ensino oferecido aos educandos',
+  objetivo2:'Formar cidadãos conscientes de seus direitos e deveres',
+  objetivo3:'Promover a integração escola-comunidade',
+  objetivo4:'Proporcionar um ambiente favorável ao estudo e ao ensino',
+  objetivo5:'Estimular os alunos à participação protagonista, bem como a atuação solidária junto à comunidade',
+  chFundamental:'800',chMedio:'1000',diasLetivos:'200',
+  medioDuracao:'3',medioRegime:'regular',
+  medioItinerarios:[],medioFGBHoras:'2400',medioIFHoras:'600',aulaMinutos:'50',
+  escalaNotas:'0 a 10',patamarSatisfatorio:'5',maxAtividades:'10',
+  escalaEMA:true,professorAjustaMedia:true,notaRecSubstitui:true,consideraEngajamento:true,
+  conselhoMinMembros:'20',conselhoMaxMembros:'40',
+  conselhoDocentes:'40',conselhoEspecialistas:'5',conselhoFuncionarios:'5',
+  conselhoPais:'25',conselhoAlunos:'25',conselhoReunioesOrd:'2 vezes por semestre',
+  conselhosAnoSerie:true,
+  nomeSocial:true,liberdadeCrenca:true,regimeLactante:true,regimeSaude:true,
+  boletimDigital:true,confidencialidade:true,uniforme:true,uniformeGratuito:true,
+  advertenciaVerbal:true,retiradaSala:true,comunicacaoEscrita:true,
+  suspensaoExtracurricular:true,suspensaoDias:'3',remanejamentoClasse:true,
+  transferenciaCompulsoria:true,defesaPrazoDias:'5',
+  mediaConflito:true,registroOcorrencias:true,
+  planoGestaoDuracao:'4',
+  fundamentalCicloIntermediario:'6º ano',fundamentalCicloFinal:'7º ao 9º ano',
+  periodoMaxCiclo:'4',classeRecuperacaoIntensiva:true,
+  medioProgressaoParcial:true,maxComponentesParcial:'3',
+  educacaoEspecial:true,distribuicaoPonderada:true,flexibilizacaoCurricular:true,
+  professorEspecializado:true,enriquecimentoCurricular:true,
+  libras:true,cuidador:true,salaRecursos:true,atendimentoItinerante:true,
+  estagio:true,estagioIdadeMin:'16',estagioHorasDiarias:'6',
+  estagioHorasSemanais:'30',estagioMaxAnos:'2',estagioRecesso:'30',
+  projetosEspeciais:true,
+  coordenadorPedagogico:true,gerenteSecretaria:true,
+  projetoVida:true,protagonismoJuvenil:true,guiasAprendizagem:true,
+  clubesJuvenis:true,tutorias:true,acolhimento:true,
+  frequenciaMinima:'75',compensacaoAusencias:true,
+  reconsideracao:true,equivalenciaEstudos:true,voluntariado:true
+};
+
+/* ===== STEPS ===== */
+const STEPS = [
+  {id:'identificacao',title:'Identificação',icon:'fa-school',desc:'Dados da escola'},
+  {id:'objetivos',title:'Objetivos',icon:'fa-bullseye',desc:'Finalidades e metas'},
+  {id:'cursos',title:'Cursos & Currículo',icon:'fa-book-open',desc:'Fundamental e Médio'},
+  {id:'avaliacao',title:'Avaliação',icon:'fa-chart-line',desc:'Notas e recuperação'},
+  {id:'gestao',title:'Gestão Democrática',icon:'fa-users',desc:'Colegiados e participação'},
+  {id:'direitos',title:'Direitos & Deveres',icon:'fa-handshake',desc:'Comunidade escolar'},
+  {id:'disciplina',title:'Disciplina',icon:'fa-gavel',desc:'Proibições e medidas'},
+  {id:'planoGestao',title:'Plano de Gestão',icon:'fa-clipboard-list',desc:'Planejamento quadrienal'},
+  {id:'organizacao',title:'Organização',icon:'fa-sitemap',desc:'Equipe e estrutura'},
+  {id:'vidaEscolar',title:'Vida Escolar',icon:'fa-graduation-cap',desc:'Ingresso e frequência'},
+  {id:'gerar',title:'Gerar Documento',icon:'fa-file-word',desc:'Revisão e exportação'}
+];
+
+let currentStep = 0;
+let completedSteps = new Set();
+
+/* ===== SIDEBAR RENDER ===== */
+function renderSidebar() {
+  const nav = document.getElementById('sideNav');
+  nav.innerHTML = STEPS.map((s, i) => `
+    <button class="${i === currentStep ? 'active' : ''} ${completedSteps.has(i) && i !== currentStep ? 'done' : ''}"
+      onclick="goToStep(${i})">
+      <i class="fa-solid ${s.icon}"></i> ${s.title}
+    </button>
+  `).join('');
+}
+
+/* ===== THEME ===== */
+function toggleTheme() {
+  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+  if (t) document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+}
+
+/* ===== SIDEBAR MOBILE ===== */
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+
+/* ===== TOAST ===== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ===== NAV ===== */
+function goToStep(i) {
+  if (i >= 0 && i < STEPS.length) {
+    if (currentStep < STEPS.length - 1) completedSteps.add(currentStep);
+    currentStep = i; render(); closeSidebar();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+function render() {
+  renderSidebar();
+  document.getElementById('headerStep').textContent = `Etapa ${currentStep+1}/${STEPS.length}`;
+  document.getElementById('mainTitle').innerHTML = `<i class="fa-solid ${STEPS[currentStep].icon}"></i> ${STEPS[currentStep].title}`;
+  const mc = document.getElementById('mainContent');
+  const fn = RENDERERS[STEPS[currentStep].id];
+  if (fn) fn(mc);
+}
+
+/* ===== HELPERS ===== */
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function fg(label, input, hint='') {
+  return `<div class="form-group"><label>${label}</label>${input}${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+}
+function ti(key, ph=''){return `<input type="text" value="${esc(DATA[key]||'')}" placeholder="${ph}" onchange="DATA['${key}']=this.value">`}
+function ni(key, ph=''){return `<input type="text" value="${esc(DATA[key]||'')}" placeholder="${ph}" onchange="DATA['${key}']=this.value">`}
+function ta(key, ph=''){return `<textarea placeholder="${ph}" onchange="DATA['${key}']=this.value">${esc(DATA[key]||'')}</textarea>`}
+function di(key){return `<input type="date" value="${DATA[key]||''}" onchange="DATA['${key}']=this.value">`}
+
+function chk(key, text, hint='') {
+  const c = DATA[key];
+  return `<div class="check-item ${c?'checked':''}" onclick="toggleChk('${key}',this)">
+    <input type="checkbox" ${c?'checked':''}>
+    <label>${text}${hint?`<small>${hint}</small>`:''}</label></div>`;
+}
+function toggleChk(k, el) {
+  DATA[k] = !DATA[k];
+  el.classList.toggle('checked');
+  el.querySelector('input').checked = DATA[k];
+}
+
+function mchk(key, opts) {
+  return `<div class="check-grid">${opts.map(o => {
+    const c = (DATA[key]||[]).includes(o.v);
+    return `<div class="check-item ${c?'checked':''}" onclick="toggleM('${key}','${o.v}',this)">
+      <input type="checkbox" ${c?'checked':''}>
+      <label>${o.l}${o.d?`<small>${o.d}</small>`:''}</label></div>`;
+  }).join('')}</div>`;
+}
+function toggleM(k, v, el) {
+  if(!DATA[k]) DATA[k]=[];
+  const i = DATA[k].indexOf(v);
+  if(i>=0){DATA[k].splice(i,1);el.classList.remove('checked');}
+  else{DATA[k].push(v);el.classList.add('checked');}
+  el.querySelector('input').checked = i<0;
+}
+
+function rg(key, opts) {
+  return `<div class="radio-group">${opts.map(o =>
+    `<div class="radio-btn ${DATA[key]===o.v?'selected':''}" onclick="setRg('${key}','${o.v}',this)">${o.l}</div>`
+  ).join('')}</div>`;
+}
+function setRg(k,v,el) {
+  DATA[k]=v;
+  el.parentElement.querySelectorAll('.radio-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function navBtns(prev=true, nxt=true, nxtLabel='Próximo') {
+  let h = '<div style="display:flex;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-color)">';
+  h += prev ? `<button class="btn btn-outline" onclick="goToStep(${currentStep-1})"><i class="fa-solid fa-arrow-left"></i> Anterior</button>` : '<div></div>';
+  h += nxt ? `<button class="btn btn-primary" onclick="goToStep(${currentStep+1})">${nxtLabel} <i class="fa-solid fa-arrow-right"></i></button>` : '';
+  h += '</div>'; return h;
+}
+
+/* ===== RENDERERS ===== */
+const RENDERERS = {};
+
+RENDERERS.identificacao = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-building"></i> Dados Institucionais</div>
+    <div class="form-group"><label>Nome da Escola <span class="required">*</span></label>${ti('nomeEscola','Ex.: E.E. Prof. João da Silva')}</div>
+    <div class="grid-2">
+      <div class="form-group"><label>Endereço Completo</label>${ti('endereco','Rua, número')}</div>
+      <div class="form-group"><label>Bairro</label>${ti('bairro','Bairro')}</div>
+    </div>
+    <div class="grid-3">
+      <div class="form-group"><label>Cidade</label>${ti('cidade','Caieiras')}</div>
+      <div class="form-group"><label>UF</label>${ti('uf','SP')}</div>
+      <div class="form-group"><label>CEP</label>${ti('cep','00000-000')}</div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Telefone</label>${ti('telefone','(12) 0000-0000')}</div>
+      <div class="form-group"><label>E-mail</label>${ti('email','escola@edu.sp.gov.br')}</div>
+    </div>
+    <div class="form-group"><label>Unidade Regional de Ensino</label>${ti('ure','Caieiras/SP')}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-file-pen"></i> Criação e Vinculação</div>
+    <div class="grid-2">
+      <div class="form-group"><label>Resolução de Criação (SE nº)</label>${ti('resolucao','Ex.: SE nº 123')}</div>
+      <div class="form-group"><label>Data da Resolução</label>${di('dataResolucao')}</div>
+    </div>
+    <div class="form-group"><label>Data de Publicação no DOE</label>${di('publicacaoDOE')}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-clock"></i> Funcionamento</div>
+    ${fg('Turnos de Funcionamento', mchk('turnos',[{v:'manha',l:'Manhã'},{v:'tarde',l:'Tarde'},{v:'noite',l:'Noite'},{v:'integral',l:'Integral'}]))}
+    ${fg('Cursos Oferecidos', mchk('cursosOferecidos',[{v:'EF',l:'Ensino Fundamental — Anos Finais',d:'6º ao 9º ano'},{v:'EM',l:'Ensino Médio',d:'1ª à 3ª série'},{v:'EJA',l:'Ensino Médio — Educação de Jovens e Adultos'}]))}
+    ${chk('programaIntegral','Escola inserida no Programa Ensino Integral — SEDUC-SP')}
+  </div>
+
+  ${navBtns(false,true,'Próximo — Objetivos')}
+  </div>`;
+};
+
+RENDERERS.objetivos = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-bullseye"></i> Objetivos do Ensino (Art. 4º)</div>
+    <div class="form-group"><label>I — Qualidade de ensino</label>${ta('objetivo1')}</div>
+    <div class="form-group"><label>II — Formação de cidadãos</label>${ta('objetivo2')}</div>
+    <div class="form-group"><label>III — Integração escola-comunidade</label>${ta('objetivo3')}</div>
+    <div class="form-group"><label>IV — Ambiente favorável ao estudo</label>${ta('objetivo4')}</div>
+    <div class="form-group"><label>V — Participação protagonista</label>${ta('objetivo5')}</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-hourglass-half"></i> Carga Horária (Art. 6º)</div>
+    <div class="grid-3">
+      ${fg('Ensino Fundamental (h/ano)', ni('chFundamental','800'))}
+      ${fg('Ensino Médio (h/ano)', ni('chMedio','1000'))}
+      ${fg('Dias letivos mínimos/ano', ni('diasLetivos','200'))}
+    </div>
+  </div>
+  ${navBtns(true)}
+  </div>`;
+};
+
+RENDERERS.cursos = function(mc) {
+  const em = (DATA.cursosOferecidos||[]).includes('EM');
+  const ef = (DATA.cursosOferecidos||[]).includes('EF');
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-school"></i> Ensino Médio (Art. 8º, 52º, 58º)</div>
+    ${em ? `
+    <div class="grid-2">
+      ${fg('Duração mínima', rg('medioDuracao',[{v:'3',l:'3 anos'}]))}
+      ${fg('Regime de ensino', rg('medioRegime',[{v:'regular',l:'Progressão Regular'},{v:'parcial',l:'Progressão Parcial'}]))}
+    </div>
+    ${fg('Duração das aulas (minutos)', ni('aulaMinutos','50'))}
+    ${fg('Itinerários Formativos Ofertados', mchk('medioItinerarios',[
+      {v:'LGG-CHS',l:'Linguagens e Tecnologias + Ciências Humanas e Sociais Aplicadas (LGG-CHS)'},
+      {v:'MAT-CNT',l:'Matemática + Ciências da Natureza e suas Tecnologias (MAT-CNT)'}
+    ]))}
+    <div class="grid-2">
+      ${fg('Formação Geral Básica — carga horária mínima total', ni('medioFGBHoras','2400'))}
+      ${fg('Itinerários Formativos — carga horária mínima total', ni('medioIFHoras','600'))}
+    </div>
+    ` : '<p style="color:var(--text-light);font-size:.85rem">Selecione "Ensino Médio" na etapa anterior para configurar.</p>'}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-layer-group"></i> Ensino Fundamental — Ciclos</div>
+    ${ef ? `
+    <div class="grid-2">
+      ${fg('Ciclo Intermediário', ti('fundamentalCicloIntermediario','6º ano'))}
+      ${fg('Ciclo Final', ti('fundamentalCicloFinal','7º ao 9º ano'))}
+    </div>
+    ${fg('Duração máxima por ciclo (anos)', ni('periodoMaxCiclo','4'))}
+    ${chk('classeRecuperacaoIntensiva','Manter classe de recuperação intensiva para alunos que não se apropriaram das competências do ciclo')}
+    ` : '<p style="color:var(--text-light);font-size:.85rem">Selecione "Ensino Fundamental" na etapa anterior para configurar.</p>'}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-laptop-code"></i> Currículo (Art. 55º a 58º)</div>
+    ${chk('computacaoObrigatoria','Fundamentos de computação obrigatórios (Pensamento Computacional, Mundo Digital, Cultura Digital)')}
+    ${chk('perspectivaFeminina','Abordagens de perspectivas femininas nos conteúdos curriculares')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.avaliacao = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-chart-bar"></i> Escala de Notas (Art. 45º)</div>
+    <div class="grid-2">
+      ${fg('Escala numérica', rg('escalaNotas',[{v:'0 a 10',l:'0 a 10 (inteiros)'},{v:'0 a 100',l:'0 a 100'}]))}
+      ${fg('Patamar satisfatório (≥)', ni('patamarSatisfatorio','5'))}
+    </div>
+    <div class="grid-2">
+      ${fg('Máx. atividades avaliativas/bimestre', ni('maxAtividades','10'))}
+      ${fg('Síntese bimestral', rg('sinteseMetodo',[{v:'ponderada',l:'Média ponderada'},{v:'aritmetica',l:'Média aritmética'}]))}
+    </div>
+    ${chk('escalaEMA','Usar escala ET/ES/EP para Esporte-Música-Arte')}
+    ${chk('professorAjustaMedia','Professor pode ajustar a média ponderada considerando análise qualitativa')}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-repeat"></i> Recuperação Contínua (Art. 46º e 47º)</div>
+    ${chk('recuperacaoContinua','Recuperação contínua durante aulas regulares, com diagnóstico e reorientação individualizada')}
+    ${chk('resultadosIntegramSintese','Resultados da recuperação contínua integram a síntese bimestral')}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-calendar-check"></i> Recuperação Semestral (Art. 48º a 50º)</div>
+    ${chk('recuperacaoSemestral','Período de Recuperação e Aprofundamento das Aprendizagens ao final/início do semestre')}
+    ${chk('alunoMonitor','Utilizar "Aluno Monitor" durante o período de recuperação')}
+    ${chk('recObrigatoriaAbaixo5','Obrigatória para estudantes com rendimento inferior ao patamar satisfatório')}
+    ${chk('notaRecSubstitui','Nota da recuperação substitui a menor síntese bimestral (apenas 1 bimestre)')}
+    ${chk('consideraEngajamento','Para estudantes acima do patamar, considerar engajamento a critério do docente')}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-code-branch"></i> Progressão Parcial — Ensino Médio (Art. 69º)</div>
+    ${chk('medioProgressaoParcial','Adotar Progressão Parcial para alunos com rendimento insatisfatório')}
+    ${fg('Máx. componentes insatisfatórios para progressão parcial', ni('maxComponentesParcial','3'))}
+    ${chk('maisDeTresRepete','Aluno com mais de 3 componentes insatisfatórios repete a série')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.gestao = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-handshake"></i> Princípios da Gestão (Art. 9º)</div>
+    ${chk('participacaoProposta','Participação dos profissionais na Proposta Pedagógica')}
+    ${chk('participacaoColegiados','Participação via Conselho de Escola, Conselhos de Ano/Série, Grêmio e APM')}
+    ${chk('autonomiaGestao','Autonomia pedagógica, administrativa e financeira')}
+    ${chk('transparencia','Transparência nos procedimentos pedagógicos, administrativos e financeiros')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-landmark"></i> Instituições Escolares (Art. 11º)</div>
+    ${chk('apm','Associação de Pais e Mestres (APM)')}
+    ${chk('gremioEstudantil','Grêmio Estudantil — organização no 1º bimestre letivo')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-users-gear"></i> Conselho de Escola (Art. 15º a 18º)</div>
+    <div class="grid-2">
+      ${fg('Mínimo de membros', ni('conselhoMinMembros','20'))}
+      ${fg('Máximo de membros', ni('conselhoMaxMembros','40'))}
+    </div>
+    <p style="font-size:.8rem;color:var(--text-secondary);margin:.8rem 0 .4rem;font-weight:600">Composição Proporcional (%)</p>
+    <div class="grid-3">
+      ${fg('Docentes', ni('conselhoDocentes','40'))}
+      ${fg('Especialistas', ni('conselhoEspecialistas','5'))}
+      ${fg('Funcionários', ni('conselhoFuncionarios','5'))}
+    </div>
+    <div class="grid-2">
+      ${fg('Pais de alunos', ni('conselhoPais','25'))}
+      ${fg('Alunos', ni('conselhoAlunos','25'))}
+    </div>
+    ${fg('Reuniões ordinárias', ti('conselhoReunioesOrd','2 vezes por semestre'))}
+    ${chk('conselhosAnoSerie','Funcionamento dos Conselhos de Ano/Série/Termo — uma vez por bimestre')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.direitos = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-user-shield"></i> Direitos dos Alunos (Art. 25º)</div>
+    ${chk('liberdadeCrenca','Respeito à crença religiosa e cultura')}
+    ${chk('nomeSocial','Inclusão de nome social de travestis e transexuais nos registros internos (Art. 26º)')}
+    ${chk('regimeLactante','Regime escolar especial para mãe lactante')}
+    ${chk('regimeSaude','Regime escolar especial para tratamento de saúde')}
+    ${chk('boletimDigital','Acesso ao Boletim Escolar na Secretaria Escolar Digital')}
+    ${chk('confidencialidade','Confidencialidade de informações pessoais e acadêmicas')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-shirt"></i> Uniforme (Art. 28º)</div>
+    ${chk('uniforme','Comparecer uniformizado')}
+    ${chk('uniformeGratuito','APM fornece uniforme gratuitamente a famílias comprovadamente carentes')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-people-arrows"></i> Deveres dos Alunos — Destaques (Art. 28º)</div>
+    ${chk('deverRespeito','Ser respeitoso e cortês com todos os membros da comunidade escolar')}
+    ${chk('deverPatrimonio','Respeitar e cuidar do prédio, equipamentos e símbolos escolares')}
+    ${chk('deverConflitos','Utilizar meios pacíficos na resolução de conflitos')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.disciplina = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-ban"></i> Condutas Proibidas (Art. 29º) — Destaques</div>
+    ${chk('proibCelular','Proibição de celulares e dispositivos eletrônicos em sala (salvo ferramenta de aprendizagem)')}
+    ${chk('proibBullying','Proibição de bullying e cyberbullying')}
+    ${chk('proibDrogas','Proibição de drogas, álcool e substâncias controladas')}
+    ${chk('proibArmas','Proibição de armas no recinto escolar')}
+    ${chk('proibVandalismo','Proibição de vandalismo e destruição de patrimônio')}
+    ${chk('proibPlagio','Proibição de plágio e fraudes em avaliações')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-scale-balanced"></i> Medidas Disciplinares (Art. 30º)</div>
+    <div class="check-grid">
+      ${chk('advertenciaVerbal','I — Advertência verbal (professor ou Diretor)')}
+      ${chk('retiradaSala','II — Retirada de sala e encaminhamento à Direção')}
+      ${chk('comunicacaoEscrita','III — Comunicação escrita aos pais/responsáveis')}
+      ${chk('suspensaoExtracurricular','IV — Suspensão de visitas e programas extracurriculares')}
+    </div>
+    ${fg('V — Suspensão máxima (dias letivos)', ni('suspensaoDias','3'))}
+    ${chk('remanejamentoClasse','VI — Remanejamento para outra classe no mesmo período')}
+    ${chk('transferenciaCompulsoria','VII — Transferência compulsória (Conselho de Escola, com garantia de vaga)')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-shield-halved"></i> Direito à Defesa (Art. 31º e 32º)</div>
+    ${fg('Prazo para defesa escrita (dias)', ni('defesaPrazoDias','5'))}
+    ${chk('mediaConflito','Mediação de conflitos interpessoais — suspensão da sanção se conciliado')}
+    ${chk('registroOcorrencias','Registro de ocorrências em livro próprio')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.planoGestao = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-clipboard-list"></i> Plano de Gestão (Art. 35º)</div>
+    ${fg('Duração do Plano de Gestão (anos)', ni('planoGestaoDuracao','4'))}
+    <p style="font-size:.82rem;color:var(--text-secondary);line-height:1.6;margin-top:.5rem">
+      O Plano contempla: identificação da escola, formas de acesso a ambientes, objetivos, metas e ações, planos dos cursos, planos de trabalho dos núcleos e critérios de avaliação. Anualmente são incorporados 21 anexos (Plano de Ação, Calendário, Quadro Curricular, HTPC, balancetes APM, certificados de serviços, etc.).
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-hands-holding-child"></i> Ações Garantidas no Plano (Art. 35º §2º)</div>
+    ${chk('envolvimentoPais','Envolvimento de pais/responsáveis no cotidiano escolar')}
+    ${chk('orientacaoConflitos','Orientações individuais ou em grupo para mediar conflitos')}
+    ${chk('encaminhamentoDrogas','Encaminhamento a serviços de orientação para abuso de drogas')}
+    ${chk('encaminhamentoPreconceito','Encaminhamento para casos de intimidação baseada em preconceitos')}
+    ${chk('encaminhamentoSaude','Encaminhamento a serviços de saúde quando necessário')}
+    ${chk('encaminhamentoAssistencia','Encaminhamento a assistência social quando necessário')}
+    ${chk('encaminhamentoTutelar','Encaminhamento ao Conselho Tutelar em caso de abandono')}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.organizacao = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-sitemap"></i> Núcleos da Organização</div>
+    <div class="info-grid">
+      <div class="info-item"><strong>Direção</strong><span>Diretor + Vice-Diretor</span></div>
+      <div class="info-item"><strong>Técnico-Pedagógico</strong><span>Diretor + CGP</span></div>
+      <div class="info-item"><strong>Administrativo</strong><span>Gerente, Agentes, Oficiais</span></div>
+      <div class="info-item"><strong>Operacional</strong><span>Zelador, Agentes de Serviços</span></div>
+    </div>
+    ${chk('coordenadorPedagogico','Coordenador de Gestão Pedagógica Geral')}
+    ${chk('gerenteSecretaria','Gerente de Organização Escolar / Secretário')}
+    ${chk('salaLeitura','Sala de leitura com professor responsável')}
+  </div>
+  ${DATA.programaIntegral ? `
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-star"></i> Programa Ensino Integral — Componentes (Art. 73º)</div>
+    ${chk('projetoVida','Projeto de Vida — documento do aluno com metas e prazos')}
+    ${chk('protagonismoJuvenil','Protagonismo Juvenil — gestão de conhecimentos e aprendizagem')}
+    ${chk('guiasAprendizagem','Guias de Aprendizagem — documentos semestrais dos professores')}
+    ${chk('clubesJuvenis','Clubes Juvenis — grupos temáticos de protagonismo e empreendedorismo')}
+    ${chk('tutorias','Tutorias — acompanhamento, orientação e recuperação')}
+    ${chk('acolhimento','Acolhimento — gestão pelo Vice-Diretor')}
+  </div>
+  ` : ''}
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.vidaEscolar = function(mc) {
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-right-to-bracket"></i> Formas de Ingresso (Art. 100º)</div>
+    ${chk('ingressoIdade','Matrícula inicial no 6º ano (EF) ou 1ª série (EM) com base apenas na idade')}
+    ${chk('classificacaoTransferencia','Classificação por transferência (outras escolas, do país ou exterior)')}
+    ${chk('classificacaoAvaliacao','Classificação mediante avaliação para alunos sem comprovação de estudos anteriores')}
+    ${chk('reclassificacao','Reclassificação para série/ano mais avançado')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-user-check"></i> Frequência</div>
+    ${fg('Frequência mínima obrigatória (%)', ni('frequenciaMinima','75'))}
+    ${chk('compensacaoAusencias','Compensação de ausências conforme Conselho de Ano/Série/Termo')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-hands-asl-interpreting"></i> Educação Especial (Art. 71º e 72º)</div>
+    ${chk('educacaoEspecial','Educação Especial integrada à educação regular')}
+    ${chk('flexibilizacaoCurricular','Flexibilizações curriculares e recursos didáticos diferenciados')}
+    ${chk('enriquecimentoCurricular','Aprofundamento e enriquecimento para altas habilidades/superdotação')}
+    ${chk('libras','Intérpretes de Libras e guias-intérpretes')}
+    ${chk('cuidador','Cuidadores / atendente pessoal / acompanhante')}
+    ${chk('salaRecursos','Atendimento educacional especializado em sala de recursos')}
+    ${chk('atendimentoItinerante','Atendimento itinerante de professor especializado')}
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-briefcase"></i> Estágio Profissional (Art. 75º a 81º)</div>
+    ${chk('estagio','Oferecer programas de estágio para alunos do Ensino Médio')}
+    ${fg('Idade mínima (anos)', ni('estagioIdadeMin','16'))}
+    <div class="grid-3">
+      ${fg('Máx. horas diárias', ni('estagioHorasDiarias','6'))}
+      ${fg('Máx. horas semanais', ni('estagioHorasSemanais','30'))}
+      ${fg('Duração máx. por empresa (anos)', ni('estagioMaxAnos','2'))}
+    </div>
+    ${fg('Dias de recesso (se estágio ≥ 1 ano)', ni('estagioRecesso','30'))}
+  </div>
+  ${navBtns()}
+  </div>`;
+};
+
+RENDERERS.gerar = function(mc) {
+  const d = DATA;
+  const turnosStr = (d.turnos||[]).map(t=>({manha:'Manhã',tarde:'Tarde',noite:'Noite',integral:'Integral'}[t]||t)).join(', ')||'a definir';
+  const cursosStr = (d.cursosOferecidos||[]).map(c=>({EF:'Ensino Fundamental',EM:'Ensino Médio',EJA:'EJA'}[c]||c)).join(', ')||'a definir';
+
+  mc.innerHTML = `<div class="fade-up">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-circle-check"></i> Resumo da Configuração</div>
+    <div class="info-grid">
+      <div class="info-item"><strong>Escola</strong><span>${esc(d.nomeEscola||'(não informado)')}</span></div>
+      <div class="info-item"><strong>Cidade/UF</strong><span>${esc(d.cidade||'')}/${esc(d.uf||'')}</span></div>
+      <div class="info-item"><strong>Turnos</strong><span>${turnosStr}</span></div>
+      <div class="info-item"><strong>Cursos</strong><span>${cursosStr}</span></div>
+      <div class="info-item"><strong>Programa Integral</strong><span>${d.programaIntegral?'Sim':'Não'}</span></div>
+      <div class="info-item"><strong>Escala de Notas</strong><span>${d.escalaNotas}, ≥${d.patamarSatisfatorio}</span></div>
+      <div class="info-item"><strong>Conselho</strong><span>${d.conselhoMinMembros}–${d.conselhoMaxMembros} membros</span></div>
+      <div class="info-item"><strong>Carga Horária</strong><span>EF: ${d.chFundamental}h | EM: ${d.chMedio}h</span></div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <button class="btn btn-gold" onclick="generateDocument()" style="font-size:.95rem;padding:14px 48px">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Regimento Escolar Completo
+      </button>
+    </div>
+  </div>
+
+  <div class="doc-actions hidden" id="docActions">
+    <button class="btn btn-primary" onclick="printDoc()"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+    <button class="btn btn-success" onclick="copyDoc()"><i class="fa-solid fa-copy"></i> Copiar Texto</button>
+    <button class="btn btn-outline" onclick="downloadHTML()"><i class="fa-solid fa-download"></i> Baixar HTML</button>
+    <button class="btn btn-outline" onclick="goToStep(0)"><i class="fa-solid fa-pen"></i> Editar Dados</button>
+  </div>
+
+  <div class="doc-output" id="docOutput">
+    <div class="doc-paper" id="docPaper"></div>
+  </div>
+
+  ${navBtns(true,false)}
+  </div>`;
+};
+
+/* ===== DOCUMENT GENERATION ===== */
+function generateDocument() {
+  const d = DATA;
+  const p = document.getElementById('docPaper');
+  const turnosStr = (d.turnos||[]).map(t=>({manha:'Manhã',tarde:'Tarde',noite:'Noite',integral:'Integral'}[t]||t)).join(', ')||'a definir';
+  const cursosStr = (d.cursosOferecidos||[]).map(c=>({EF:'Ensino Fundamental – Anos Finais',EM:'Ensino Médio',EJA:'Ensino Médio – Educação de Jovens e Adultos'}[c]||c)).join(', ')||'a definir';
+  const itStr = (d.medioItinerarios||[]).join(', ');
+
+  const art = (n,t) => `<p class="artigo"><strong>Artigo ${n}º</strong> – ${t}</p>`;
+  const inc = (n,t) => `<p class="inciso">${['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV'][n]||n} – ${t}</p>`;
+  const par = (n,t) => `<p class="paragrafo">§ ${n}º – ${t}</p>`;
+  const titulo = (n,t) => `<h2 class="doc-titulo">TÍTULO ${['','I','II','III','IV','V','VI','VII'][n]}<br>${t}</h2>`;
+  const cap = (n,t) => `<h3 class="doc-capitulo">Capítulo ${['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][n]}<br>${t}</h3>`;
+  const sec = (n,t) => `<h4 class="doc-secao">Seção ${['','I','II','III','IV'][n]} – ${t}</h4>`;
+
+  p.innerHTML = `
+<h1 class="doc-title">REGIMENTO ESCOLAR</h1>
+<h1 class="doc-subtitle">2026</h1>
+
+<div style="margin-bottom:2rem">
+<p style="font-weight:700;font-size:1.1rem;margin-bottom:.5rem">Sumário</p>
+${['I — Das Disposições Preliminares','II — Da Gestão Democrática e Participativa','III — Do Processo de Avaliação','IV — Da Organização e Desenvolvimento do Ensino','V — Da Organização Técnico-Administrativa','VI — Da Organização da Vida Escolar','VII — Das Disposições Gerais'].map(t=>`<p class="sumario-item">TÍTULO ${t}</p>`).join('')}
+</div>
+
+${titulo(1,'DAS DISPOSIÇÕES PRELIMINARES')}
+${cap(1,'Da Caracterização da Escola')}
+${art('1',`A <strong>${esc(d.nomeEscola||'...')}</strong>, funciona à <strong>${esc(d.endereco||'...')}</strong>, ${esc(d.bairro||'...')}, ${esc(d.cidade||'...')}/${esc(d.uf||'SP')}, mantida pelo Poder Público Estadual, vinculada ao Sistema Estadual de Ensino, com base nos dispositivos constitucionais vigentes, nos princípios da educação inclusiva e na forma do que dispõem a Lei de Diretrizes e Bases da Educação Nacional e o Estatuto da Criança e do Adolescente, está jurisdicionada à Unidade Regional de Ensino de ${esc(d.ure||'Caieiras/SP')}.`)}
+${par('único',`A Escola foi criada pela Resolução ${esc(d.resolucao||'SE nº ...')}, de ${esc(d.dataResolucao||'...')}, publicada no Diário Oficial do Estado de São Paulo, em ${esc(d.publicacaoDOE||'...')}, na qual funciona, em ${(d.turnos||[]).length||'...'} turno(s) (${esc(turnosStr)}), os cursos: ${esc(cursosStr)}${d.programaIntegral?', inserida, a partir do ano de '+esc(d.anoIntegral||'...')+', no Programa Ensino Integral da Secretaria de Estado da Educação de São Paulo':''}.`)}
+${art('2','O Regimento Escolar da Unidade Escolar é submetido à apreciação do Conselho de Escola e aprovado pela Unidade Regional de Ensino.')}
+
+${cap(2,'Dos Objetivos da Educação Escolar')}
+${art('3','A educação escolar, inspirada nos princípios de liberdade e nos ideais de solidariedade humana, tem por finalidade o pleno desenvolvimento do educando, seu preparo para o exercício da cidadania e os meios para progredir no trabalho e em estudos posteriores, elevando, sistematicamente, a qualidade de ensino oferecido aos educandos, formando cidadãos conscientes de seus direitos e deveres, promovendo a integração escola-comunidade, proporcionando um ambiente favorável ao estudo e ao ensino e estimulando a participação protagonista, bem como a atuação solidária junto à comunidade.')}
+${art('4','Os objetivos do ensino da Escola convergem para os fins mais amplos da educação nacional, expressos na Lei 9.394, de 20 de dezembro de 1996:')}
+${inc(1,esc(d.objetivo1))}${inc(2,esc(d.objetivo2))}${inc(3,esc(d.objetivo3))}${inc(4,esc(d.objetivo4))}${inc(5,esc(d.objetivo5))}
+
+${cap(3,'Da Organização e Funcionamento da Escola')}
+${art('5','A Escola se organiza de modo a atender às necessidades socioeducacionais e de aprendizagem dos alunos, definindo as formas de utilização dos equipamentos, materiais didático-pedagógicos e demais recursos disponíveis em seu Plano de Gestão.')}
+${art('6',`A carga horária mínima anual é de <strong>${esc(d.chFundamental||'800')} horas</strong> para o Ensino Fundamental e de <strong>${esc(d.chMedio||'1.000')} horas</strong> para o Ensino Médio, distribuídas por, no mínimo, <strong>${esc(d.diasLetivos||'200')} dias</strong> de efetivo trabalho escolar.`)}
+${par('único','Consideram-se de efetivo trabalho escolar os dias em que forem desenvolvidas atividades regulares de aula ou outras programações didático-pedagógicas, planejadas pela Escola, orientadas por professores e com a frequência controlada dos alunos.')}
+
+${cap(4,'Dos Cursos')}
+${sec(1,'Dos fins e objetivos do Ensino Fundamental')}
+${art('7','O Ensino Fundamental tem por objetivo a formação básica do cidadão mediante: I – O desenvolvimento da capacidade de aprender tendo como meios básicos o pleno domínio da leitura, da escrita e do cálculo; II – A compreensão do ambiente natural e social, do sistema político, das tecnologias, das artes e dos valores em que se fundamenta a sociedade; III – O desenvolvimento da capacidade de aprendizagem; IV – O fortalecimento dos vínculos da família, dos laços de solidariedade humana e de tolerância recíproca.')}
+${sec(2,'Dos fins e objetivos do Ensino Médio')}
+${art('8',`O Ensino Médio, etapa final da Educação Básica, com duração mínima de ${esc(d.medioDuracao||'3')} anos, tem como finalidade: I – A consolidação e o aprofundamento dos conhecimentos adquiridos no Ensino Fundamental; II – A preparação básica para o trabalho e a cidadania; III – O aprimoramento do educando como pessoa humana; IV – A compreensão dos fundamentos científico-tecnológicos dos processos produtivos.`)}
+
+${titulo(2,'DA GESTÃO DEMOCRÁTICA DA ESCOLA')}
+${cap(1,'Dos Princípios')}
+${art('9','A gestão democrática da Escola, com observância dos princípios de autonomia, coerência, pluralismo de ideias e concepções pedagógicas e corresponsabilidade da comunidade escolar, faz-se mediante a: I – Participação de seus profissionais na elaboração, implementação e avaliação da Proposta Pedagógica; II – Participação dos diferentes segmentos da comunidade escolar nos processos consultivos e decisórios; III – Autonomia da gestão pedagógica, administrativa e financeira; IV – Participação nos processos de escolha de profissionais; V – Administração dos recursos financeiros; VI – Transparência nos procedimentos; VII – Valorização da escola enquanto espaço privilegiado de execução do processo educacional.')}
+${art('10','No exercício de sua autonomia, a Escola deve: I – Formular, implementar e avaliar coletivamente sua Proposta Pedagógica e o seu Plano de Gestão; II – Constituir e implementar o funcionamento do Conselho de Escola, dos Conselhos de Ano e Série, da APM e do Grêmio Estudantil; III – Garantir a participação da comunidade escolar nos processos de escolha de profissionais; IV – Administrar os recursos financeiros.')}
+
+${cap(2,'Das Instituições Escolares')}
+${art('11','A Escola conta com as seguintes instituições escolares: I – Associação de Pais e Mestres; II – Grêmio Estudantil.')}
+${par('1','Cabe à Direção da Escola garantir a articulação da APM com o Conselho de Escola e criar condições para a organização dos alunos no Grêmio Estudantil.')}
+${par('2','A organização do Grêmio Estudantil e a eleição de seus representantes são feitas no decorrer do primeiro bimestre letivo.')}
+${art('12','Outras instituições e associações podem ser criadas, desde que aprovadas pelo Conselho de Escola e explicitadas no Plano de Gestão.')}
+
+${cap(3,'Dos Colegiados')}
+${art('14','A Escola conta com os seguintes órgãos colegiados: I – Conselho de Escola; II – Conselhos de Ano/Série/Termo.')}
+${sec(1,'Do Conselho de Escola')}
+${art('15','O Conselho de Escola, articulado ao Núcleo de Direção, constitui-se em colegiado de natureza consultiva e deliberativa, formado por representantes de todos os segmentos da comunidade escolar e tem como princípios gerais: I – Zelar pelo avanço do processo democrático; II – Auxiliar no aprimoramento do processo de ensino e de aprendizagem.')}
+${art('18',`O Conselho de Escola, eleito anualmente, no primeiro mês letivo, tem um total mínimo de <strong>${esc(d.conselhoMinMembros||'20')}</strong> e máximo de <strong>${esc(d.conselhoMaxMembros||'40')}</strong> componentes, mais o Diretor da Escola que o preside.`)}
+${par('1',`A composição obedece à seguinte proporcionalidade: 1 – ${esc(d.conselhoDocentes||'40')}% de docentes; 2 – ${esc(d.conselhoEspecialistas||'5')}% de especialistas; 3 – ${esc(d.conselhoFuncionarios||'5')}% dos demais funcionários; 4 – ${esc(d.conselhoPais||'25')}% de pais; 5 – ${esc(d.conselhoAlunos||'25')}% de alunos.`)}
+${par('7',`O Conselho de Escola deve reunir-se, ordinariamente, ${esc(d.conselhoReunioesOrd||'2 vezes por semestre')}.`)}
+${sec(2,'Dos Conselhos de Ano/Série/Termo')}
+${art('19','Os Conselhos de Ano/Série/Termo, enquanto colegiados responsáveis pelo processo coletivo de acompanhamento e avaliação do ensino e da aprendizagem, organizam-se de forma a: I – Possibilitar a inter-relação entre professores e alunos; II – Propiciar o debate permanente; III – Favorecer a integração e sequência dos conteúdos curriculares; IV – Orientar o processo de gestão do ensino.')}
+${art('20','Os Conselhos são presididos pelo Diretor da Escola, e constituídos por: I – Todos os professores do mesmo Ano e série; II – Coordenador de Gestão Pedagógica (Geral).')}
+${art('22','São atribuições dos Conselhos de Ano/Série/Termo: I – Avaliar o rendimento da turma; II – Analisar o desempenho dos alunos; III – Analisar a eficácia do processo de avaliação; IV – Identificar causas de distorções no processo ensino-aprendizagem; V – Identificar alunos com rendimento insuficiente; VI – Identificar superdotados; VII – Propor projetos de recuperação; VIII – Decidir sobre compensação de ausências; IX – Encaminhar para recuperação intensiva; X – Emitir parecer conclusivo; XI – Analisar reclassificações; XII – Analisar pedidos de reconsideração.')}
+
+${cap(4,'Dos direitos e deveres da comunidade escolar')}
+${sec(2,'Dos Direitos e Deveres dos Alunos e de seus Responsáveis')}
+${art('24','Os pais ou responsáveis pelos alunos têm direito a: I – Receber informações sobre a vida escolar; II – Apresentar sugestões e críticas; III – Participar do Conselho de Escola e da APM; IV – Participar da definição das propostas educacionais.')}
+${art('25','Os alunos têm direito a: I – Igualdade de condições para acesso, permanência e aprendizagem; II – Respeito à crença religiosa e cultura; III – Respeito aos direitos individuais; IV – Condições para desenvolvimento de potencialidades; V – Regime escolar especial para mãe lactante e tratamento de saúde; VI – Recorrer dos resultados; VII – Participar dos Conselhos; VIII – Formular petições; IX – Educação em ambiente saudável e seguro; X – Atenção especial para necessidades especiais; XI – Ambiente livre de discriminação; XII – Atenção e respeito de todos; XIII – Informações sobre programas; XIV – Acesso ao Boletim Digital; XV – Informação sobre recuperação; XVI – Informação sobre recurso; XVII – Confidencialidade; XVIII – Organizar Grêmio; XIX – Publicar boletins; XX – Portar materiais de uso pessoal; XXI – Informação sobre condutas; XXII – Informação sobre procedimentos de recurso; XXIII – Acompanhamento dos pais; XXIV – Afixar avisos no mural; XXV – Acompanhamento no aproveitamento.')}
+${art('26','A Escola inclui, a pedido dos interessados, além do nome civil, o nome social de travestis e transexuais nos registros escolares internos.')}
+${art('27','Os pais ou responsáveis têm o dever de: I – Matricular filhos; II – Acompanhar aproveitamento; III – Manter dados atualizados; IV – Participar de reuniões; V – Comparecer quando solicitado.')}
+${art('28','Os alunos têm o dever de: I – Contribuir para o processo educativo; II – Não portar material perigoso; III – Não participar de indisciplina coletiva; IV – Respeitar bens dos colegas; V – Portar material escolar; VI – Frequentar regularmente; VII – Comparecer uniformizado; VIII – Ser respeitoso; IX – Contribuir para ambiente colaborativo; X – Abster-se de condutas negativas; XI – Cuidar do patrimônio; XII – Informar sobre riscos; XIII – Resolver conflitos pacificamente; XIV – Manter ambiente livre de drogas; XV – Observar regras de entrada/saída; XVI – Indenizar danos.')}
+${par('único',`A APM ${d.uniformeGratuito?'fornece, gratuitamente, o uniforme escolar aos alunos cujas famílias não o puderem adquirir':'pode fornecer apoio para aquisição do uniforme'}.`)}
+
+${sec(3,'Do Direito à Defesa')}
+${art('31','Todas as medidas disciplinares são tomadas respeitando-se: I – Contraditório e ampla defesa; II – Recurso aos órgãos superiores; III – Assistência dos pais; IV – Continuidade de estudos.')}
+${art('32',`O aluno é notificado a apresentar defesa, por escrito, em até <strong>${esc(d.defesaPrazoDias||'5')} dias</strong>.`)}
+${art('33','Para restaurar a harmonia, além das medidas disciplinares, podem ser utilizados: I – Envolvimento de pais; II – Orientações para mediação; III – Reuniões com pais; IV – Encaminhamento para drogas; V – Encaminhamento para preconceito; VI – Encaminhamento para saúde; VII – Encaminhamento para assistência social; VIII – Encaminhamento ao Conselho Tutelar; IX – Comunicação às autoridades.')}
+
+${sec(4,'Da Responsabilidade Patrimonial')}
+${art('34','Todos devem zelar pela conservação do prédio escolar, equipamentos e materiais. Vandalismo implica falta grave.')}
+
+${cap(5,'Do Plano de Gestão da Escola')}
+${art('35',`O Plano de Gestão tem duração quadrienal e contempla, no mínimo: identificação da escola, formas de acesso a ambientes, objetivos, metas e ações, planos dos cursos, planos de trabalho dos núcleos e critérios de avaliação. Anualmente são incorporados 21 anexos.`)}
+${art('36','O Plano de cada curso contém: I – Objetivos; II – Integração e sequência dos componentes curriculares; III – Síntese dos conteúdos programáticos; IV – Carga horária mínima.')}
+${art('37','O Plano de Gestão, aprovado pelo Conselho de Escola, é enviado ao órgão próprio de supervisão para ser homologado.')}
+
+${titulo(3,'DO PROCESSO DE AVALIAÇÃO')}
+${cap(1,'Dos Princípios')}
+${art('38','A avaliação constitui-se em um dos elementos para reflexão e transformação da prática escolar e tem como princípio o aprimoramento da qualidade do ensino, numa perspectiva de avaliação formativa.')}
+${cap(2,'Da Avaliação Institucional')}
+${art('39','A avaliação institucional é realizada por meio de procedimentos internos, objetivando a análise, orientação e correção dos procedimentos pedagógicos, administrativos e financeiros.')}
+${cap(3,'Da Avaliação do Ensino e da Aprendizagem')}
+${art('43','A avaliação interna é realizada de forma contínua, cumulativa e sistemática.')}
+${art('45',`O registro das sínteses bimestrais e finais é efetuado em escala numérica de 0 a 10, exceto no componente Esporte-Música-Arte (escala ET/ES/EP). O patamar indicativo de desempenho satisfatório é nota igual ou superior a <strong>${esc(d.patamarSatisfatorio||'5')}</strong>.`)}
+
+${cap(4,'Da Recuperação Contínua')}
+${art('46','A recuperação contínua pressupõe intervenção imediata e voltada às necessidades de aprendizagem específicas de cada estudante, desenvolvida pelo próprio professor.')}
+${cap(5,'Da Recuperação Semestral')}
+${art('48','A Escola realiza, ao final ou início do semestre, ações de recuperação e aprofundamento das aprendizagens.')}
+${art('49','A nota da Avaliação de Recuperação Semestral pode substituir a menor síntese bimestral (apenas 1 bimestre).')}
+
+${titulo(4,'DA ORGANIZAÇÃO E DESENVOLVIMENTO DO ENSINO')}
+${cap(1,'Da Caracterização')}
+${art('51','A organização e desenvolvimento do ensino compreende: I – Níveis, cursos e modalidades; II – Progressão Continuada e Ciclos; III – Currículos; IV – Progressão Parcial; V – Projetos Especiais; VI – Estágio Profissional.')}
+${cap(2,'Dos Níveis, Cursos e Modalidades de Ensino')}
+${art('52',`A Escola oferece ${esc(cursosStr)}. O Ensino Fundamental é oferecido em regime de Progressão Continuada: Ciclo Intermediário (${esc(d.fundamentalCicloIntermediario||'6º ano')}); Ciclo Final (${esc(d.fundamentalCicloFinal||'7º ao 9º ano')}). O Ensino Médio, com duração de ${esc(d.medioDuracao||'3')} anos, é oferecido em Regime de Progressão Regular, sendo admitida a Progressão Parcial.`)}
+${cap(3,'Dos Currículos')}
+${art('55','O currículo observa o Currículo Paulista e está em conformidade com a BNCC e as DCN.')}
+${art('56','Inclui, em caráter obrigatório, abordagens fundamentadas nas experiências e perspectivas femininas nos conteúdos curriculares.')}
+${art('57','São trabalhados fundamentos básicos da ciência da computação em três eixos: I – Pensamento computacional; II – Mundo digital; III – Cultura digital.')}
+${art(58,`A matriz curricular do Ensino Médio compreende a Formação Geral Básica (FGB, mín. ${esc(d.medioFGBHoras||'2.400')}h) e os Itinerários Formativos (IF, mín. ${esc(d.medioIFHoras||'600')}h), organizados em aulas de ${esc(d.aulaMinutos||'50')} minutos. Itinerários: ${esc(itStr||'LGG-CHS e MAT-CNT')}.`)}
+${cap(4,'Da Progressão Continuada e dos Ciclos de Aprendizagem')}
+${art('62','A organização em Ciclos visa assegurar um tempo de aprendizagem mais condizente com as características individuais do aluno.')}
+${cap(5,'Da Progressão Regular e Parcial')}
+${art('69',`O aluno com rendimento insatisfatório em até ${esc(d.maxComponentesParcial||'3')} componentes é classificado na série subsequente. Com mais de três, repete a série.`)}
+${cap(6,'Da Educação Especial')}
+${art('71','A Educação Especial integra a educação regular em todos os níveis, assegurando recursos e serviços educacionais para apoiar, complementar e suplementar o ensino regular.')}
+${art('72','A Escola deve: I – Distribuição ponderada dos alunos; II – Flexibilizações curriculares; III – Professores com formação adequada; IV – Enriquecimento curricular; V – Intérpretes de Libras; VI – Cuidadores; VII – Aprendizagem cooperativa; VIII – Preparação para trabalho; IX – Apoios pedagógicos (sala de recursos, atendimento itinerante).')}
+${cap(7,'Do Ensino Integral')}
+${art('73',d.programaIntegral?'O Programa Ensino Integral funciona com: formação de indivíduos autônomos, carga horária multidisciplinar, Plano de Ação, Projeto de Vida, Protagonismo Juvenil, Guias de Aprendizagem, Clubes Juvenis e Tutorias.':'Quando aplicável, o Programa Ensino Integral funciona conforme regulamentação da SEDUC.')}
+${cap(8,'Dos Projetos Especiais')}
+${art('74','A Escola desenvolve, sempre que necessário, projetos especiais integrados aos objetivos gerais, planejados e desenvolvidos pelos profissionais da própria escola.')}
+${cap(9,'Do Estágio Profissional')}
+${art('77',`Está apto ao estágio o aluno do Ensino Médio com, no mínimo, ${esc(d.estagioIdadeMin||'16')} anos completos.`)}
+${art('78',`A carga horária não pode exceder ${esc(d.estagioHorasDiarias||'6')} diárias e ${esc(d.estagioHorasSemanais||'30')} semanais. O estágio não cria vínculo empregatício.`)}
+
+${titulo(5,'DA ORGANIZAÇÃO TÉCNICO-ADMINISTRATIVA')}
+${cap(1,'Da Caracterização')}
+${art('82','A organização técnico-administrativa abrange: I – Núcleo de Direção; II – Núcleo Técnico-Pedagógico; III – Núcleo Administrativo; IV – Núcleo Operacional; V – Corpo Docente; VI – Corpo Discente.')}
+${cap(2,'Do Núcleo de Direção')}
+${art('83','O Núcleo de Direção é o centro executivo do planejamento, organização, coordenação, avaliação e integração de todas as atividades.')}
+${cap(3,'Do Núcleo Técnico-Pedagógico')}
+${art('86','O Núcleo Técnico-Pedagógico proporciona apoio técnico aos docentes relativos à elaboração e acompanhamento da Proposta Pedagógica, planejamento, formação continuada e monitoramento de aprendizagem.')}
+${cap(4,'Do Núcleo Administrativo')}
+${art('87','O Núcleo Administrativo dá apoio ao processo educacional nas atividades de documentação, arquivos, expedientes, bens patrimoniais e recursos financeiros.')}
+${cap(5,'Do Núcleo Operacional')}
+${art('88','O Núcleo Operacional proporciona apoio nas atividades de zeladoria, limpeza, manutenção e merenda escolar.')}
+${cap(6,'Do Corpo Docente')}
+${art('89','Integram o Corpo Docente todos os professores, incumbidos de: participar da Proposta Pedagógica, cumprir Planos de Ensino, zelar pela aprendizagem, planejar recuperações, controlar frequência, cumprir carga horária e participar dos Conselhos.')}
+
+${titulo(6,'DA ORGANIZAÇÃO DA VIDA ESCOLAR')}
+${cap(1,'Da Caracterização')}
+${art('99','A organização da vida escolar visa garantir acesso, permanência, qualidade e progressão, abrangendo: ingresso, classificação, reclassificação, frequência, promoção, retenção, recuperação, reconsideração, equivalência e documentos.')}
+${cap(2,'Das Formas de Ingresso, Classificação e Reclassificação')}
+${art('100','A matrícula é efetuada mediante requerimento do pai/responsável ou do candidato maior, observados: I – Ingresso no 6º ano ou 1ª série com base na idade; II – Classificação em qualquer ano ou série; III – Reclassificação.')}
+${art('101','A classificação ocorre: I – Por transferência; II – Mediante avaliação para alunos sem comprovação de estudos anteriores.')}
+${art('102','A reclassificação para série mais avançada ocorre com base na correspondência idade/série e avaliação de competências na BNCC.')}
+
+${titulo(7,'DAS DISPOSIÇÕES GERAIS')}
+${art('103','Os casos omissos serão resolvidos pelo Conselho de Escola, com base na legislação educacional vigente.')}
+${art('104','Este Regimento Escolar entra em vigor na data de sua aprovação pela Unidade Regional de Ensino, revogadas as disposições em contrário.')}
+
+<p style="text-align:center;margin-top:3rem;font-style:italic;color:#5a554a">
+${esc(d.cidade||'Caieiras')}, ___ de _____________ de 2026.
+</p>
+<div style="margin-top:3rem;display:flex;justify-content:space-around">
+  <div style="text-align:center"><div style="border-top:1px solid #1a1610;width:200px;padding-top:.3rem;font-size:.82rem">Diretor(a) de Escola</div></div>
+  <div style="text-align:center"><div style="border-top:1px solid #1a1610;width:200px;padding-top:.3rem;font-size:.82rem">Presidente do Conselho de Escola</div></div>
+</div>`;
+
+  document.getElementById('docOutput').classList.add('visible');
+  document.getElementById('docActions').classList.remove('hidden');
+  showToast('Regimento gerado com sucesso!');
+  setTimeout(()=>document.getElementById('docOutput').scrollIntoView({behavior:'smooth'}),300);
+}
+
+function printDoc(){window.print()}
+function copyDoc(){
+  navigator.clipboard.writeText(document.getElementById('docPaper').innerText)
+    .then(()=>showToast('Texto copiado!'));
+}
+function downloadHTML(){
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Regimento Escolar 2026</title><style>body{font-family:Georgia,serif;line-height:1.7;font-size:11pt;color:#1a1610;padding:2cm;max-width:210mm;margin:0 auto}h1{font-size:20pt;text-align:center;margin:.3rem 0}h2{font-size:14pt;text-align:center;margin:2rem 0 .3rem;text-transform:uppercase}h3{font-size:12pt;margin:1.5rem 0 .1rem}h4{font-size:11pt;font-style:italic;margin:1rem 0 .1rem;color:#8b6914}p.artigo{margin:.5rem 0;text-align:justify;text-indent:2rem}.inciso{margin:.3rem 0 .3rem 2.5rem;text-align:justify}.paragrafo{margin:.3rem 0 .3rem 2.5rem;text-align:justify;font-style:italic}@media print{body{padding:1.5cm}}</style></head><body>${document.getElementById('docPaper').innerHTML}</body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='Regimento_Escolar_2026.html';a.click();showToast('HTML baixado!');
+}
+
+/* INIT */
+render();
+</script>
+</body>
+</html>
