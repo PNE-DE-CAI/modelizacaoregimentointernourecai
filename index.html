@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Regimento Escolar — SEDUC-SP 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -112,22 +112,57 @@ textarea{resize:vertical;min-height:60px}
 .doc-output{display:none;margin-top:1rem}
 .doc-output.visible{display:block}
 .doc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
-.doc-paper{background:#fff;color:#1a1610;padding:2.5rem 3rem;border-radius:var(--radius-sm);
-  font-family:Georgia,'Times New Roman',serif;line-height:1.7;font-size:.86rem;
-  box-shadow:var(--shadow);max-height:65vh;overflow-y:auto;border:1px solid var(--border-color)}
-.doc-paper h1.doc-title{font-size:1.7rem;font-weight:700;text-align:center;margin-bottom:.3rem}
-.doc-paper h1.doc-subtitle{font-size:.72rem;text-align:center;color:#5a554a;
-  letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem;padding-bottom:1.2rem;border-bottom:2px solid #e8e2d6}
-.doc-paper h2.doc-titulo{font-size:1.15rem;font-weight:700;text-align:center;
-  margin-top:2rem;margin-bottom:.3rem;text-transform:uppercase}
-.doc-paper h3.doc-capitulo{font-size:.98rem;font-weight:600;margin-top:1.5rem;margin-bottom:.1rem}
-.doc-paper h4.doc-secao{font-size:.9rem;font-weight:600;font-style:italic;
-  margin-top:1rem;margin-bottom:.1rem;color:#8b6914}
-.doc-paper p.artigo{margin:.4rem 0;text-align:justify;text-indent:2rem}
+
+/* ===== DOCUMENTO PAGINADO A4 ===== */
+.doc-paper{
+  background:#fff;color:#1a1610;
+  font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+  line-height:1.8;font-size:12pt;
+  max-height:70vh;overflow-y:auto;
+  border:1px solid var(--border-color);
+  box-shadow:var(--shadow);
+}
+.doc-page{
+  width:210mm;min-height:297mm;
+  padding:25mm 30mm 30mm 25mm;
+  margin:0 auto 1rem;
+  background:#fff;
+  position:relative;
+  page-break-after:always;
+  box-sizing:border-box;
+}
+.doc-page:last-child{page-break-after:auto}
+.doc-page-number{
+  position:absolute;bottom:15mm;left:0;right:0;
+  text-align:center;font-size:10pt;color:#5a554a;
+}
+.doc-page-header{
+  text-align:center;font-size:8pt;color:#888;
+  margin-bottom:8mm;
+  border-bottom:0.5pt solid #ccc;
+  padding-bottom:3mm;
+}
+.doc-paper h1.doc-title{font-size:18pt;font-weight:700;text-align:center;margin-bottom:2mm;letter-spacing:.05em}
+.doc-paper h1.doc-subtitle{font-size:9pt;text-align:center;color:#5a554a;
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:8mm;padding-bottom:5mm;border-bottom:2px solid #e8e2d6}
+.doc-paper h2.doc-titulo{font-size:14pt;font-weight:700;text-align:center;
+  margin-top:8mm;margin-bottom:3mm;text-transform:uppercase;letter-spacing:.04em}
+.doc-paper h3.doc-capitulo{font-size:12pt;font-weight:600;margin-top:6mm;margin-bottom:2mm}
+.doc-paper h4.doc-secao{font-size:11pt;font-weight:600;font-style:italic;
+  margin-top:5mm;margin-bottom:2mm;color:#8b6914}
+.doc-paper p.artigo{margin:2mm 0;text-align:justify;text-indent:1.5rem}
 .doc-paper p.artigo strong{font-weight:700}
-.doc-paper .inciso{margin:.2rem 0 .2rem 2.5rem;text-align:justify}
-.doc-paper .paragrafo{margin:.2rem 0 .2rem 2.5rem;text-align:justify;font-style:italic}
-.doc-paper .sumario-item{margin:.08rem 0;padding-left:1rem;font-size:.76rem;color:#5a554a}
+.doc-paper .inciso{margin:1mm 0 1mm 2rem;text-align:justify}
+.doc-paper .alinea{margin:1mm 0 1mm 3.5rem;text-align:justify}
+.doc-paper .paragrafo{margin:1mm 0 1mm 2rem;text-align:justify;font-style:italic}
+.doc-paper .sumario-item{margin:1mm 0;padding-left:1rem;font-size:10pt;color:#5a554a}
+.doc-paper .sumario-titulo{font-weight:700;font-size:11pt;margin:3mm 0 1mm;color:#1a1610}
+.doc-paper .sumario-cap{padding-left:1.5rem;font-size:10pt;color:#5a554a;margin:.5mm 0}
+.doc-paper .sumario-sec{padding-left:3rem;font-size:9pt;color:#777;margin:.3mm 0}
+.doc-paper .doc-separator{border:none;border-top:1px solid #e8e2d6;margin:6mm 0}
+.doc-paper .centro{text-align:center}
+.doc-paper .italico{font-style:italic}
+.doc-paper .negrito{font-weight:700}
 
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .info-item{background:var(--bg-body);border:1px solid var(--border-color);
@@ -153,6 +188,11 @@ textarea{resize:vertical;min-height:60px}
   border-left:4px solid var(--blue);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
   font-weight:600;font-size:.82rem;color:var(--blue)}
 
+.page-counter{background:var(--bg-card);border:1px solid var(--border-color);
+  border-radius:var(--radius-sm);padding:8px 16px;margin-bottom:1rem;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--text-secondary)}
+.page-counter strong{color:var(--blue)}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .fade-up{animation:fadeUp .35s ease both}
 
@@ -164,15 +204,17 @@ textarea{resize:vertical;min-height:60px}
   .main{max-width:100%;padding:14px}
   .menu-toggle{display:block}
   .grid-2,.grid-3{grid-template-columns:1fr}
-  .doc-paper{padding:1.2rem;font-size:.78rem}
+  .doc-page{width:100%;padding:15mm;min-height:auto}
   .localhost-bar{flex-direction:column;align-items:flex-start}
 }
 @media print{
-  .sidebar,.menu-toggle,.header-actions,.localhost-bar,.doc-actions{display:none!important}
-  .main{max-width:100%!important;padding:16px!important}
-  body{background:#fff!important}
+  .sidebar,.menu-toggle,.header-actions,.localhost-bar,.doc-actions,.page-counter{display:none!important}
+  .main{max-width:100%!important;padding:0!important}
+  body{background:#fff!important;display:block!important}
   .doc-output.visible{display:block!important}
-  .doc-paper{max-height:none;overflow:visible;box-shadow:none}
+  .doc-paper{max-height:none;overflow:visible;box-shadow:none;border:none}
+  .doc-page{margin:0;box-shadow:none}
+  @page{size:A4;margin:0}
 }
 .hidden{display:none!important}
 </style>
@@ -224,7 +266,6 @@ textarea{resize:vertical;min-height:60px}
   var STORAGE_KEY = 'regimentoSEDUC2026';
   var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
 
-  // Dados padrão
   var DEFAULT = {
     nomeEscola:'', atoAutorizacao:'', municipio:'', endereco:'', bairro:'', cidade:'', uf:'SP',
     cep:'', telefone:'', email:'', cie:'', ua:'', fde:'', ure:'',
@@ -270,7 +311,6 @@ textarea{resize:vertical;min-height:60px}
     planoGestDur:'4', casosOmiss:'Conselho de Escola'
   };
 
-  // Carregar dados
   function loadData() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -288,10 +328,7 @@ textarea{resize:vertical;min-height:60px}
     return r;
   }
 
-  // Variável global DATA
   var DATA = loadData();
-  // DATA é SEMPRE o mesmo objeto. Os campos HTML usam window.DATA;
-  // portanto nunca devemos substituir a referência com DATA = loadData().
   window.DATA = DATA;
 
   function replaceDataFromStorage() {
@@ -313,7 +350,6 @@ textarea{resize:vertical;min-height:60px}
 
   function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
-  // Definição das etapas
   var STEPS = [
     { id:'id1', title:'1. Identificação', icon:'fa-school' },
     { id:'id2', title:'2. Disposições Preliminares', icon:'fa-file-lines' },
@@ -336,16 +372,10 @@ textarea{resize:vertical;min-height:60px}
   var currentStep = 0;
   var completedSteps = new Set();
 
-  // Navegação
   function goToStep(i) {
     if (i < 0 || i >= STEPS.length) return;
-
-    // Antes de trocar de etapa, efetiva imediatamente qualquer alteração
-    // pendente do autoSave. Isso evita que a etapa 16 leia uma versão
-    // antiga do localStorage.
     clearTimeout(saveTimer);
     persistData();
-
     if (currentStep < STEPS.length - 1) completedSteps.add(currentStep);
     currentStep = i;
     render();
@@ -354,7 +384,6 @@ textarea{resize:vertical;min-height:60px}
   }
   window.goToStep = goToStep;
 
-  // Barra de navegação
   function renderNav() {
     var nav = document.getElementById('sideNav');
     var html = '';
@@ -368,7 +397,6 @@ textarea{resize:vertical;min-height:60px}
     nav.innerHTML = html;
   }
 
-  // Botões Anterior/Próximo
   function navBtns(prev, next, nextLabel) {
     nextLabel = nextLabel || 'Próximo';
     var h = '<div style="display:flex;justify-content:space-between;margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--border-color)">';
@@ -384,7 +412,6 @@ textarea{resize:vertical;min-height:60px}
     return h;
   }
 
-  // Helpers para campos
   function fg(label, input) {
     return '<div class="form-group"><label>' + label + '</label>' + input + '</div>';
   }
@@ -464,8 +491,6 @@ textarea{resize:vertical;min-height:60px}
   }
   window.setRadio = setRadio;
 
-  // Auto-salvar: cada alteração é persistida imediatamente.
-  // O debounce fica apenas como reforço, nunca como única gravação.
   var saveTimer;
   function autoSave() {
     clearTimeout(saveTimer);
@@ -537,7 +562,6 @@ textarea{resize:vertical;min-height:60px}
     setTimeout(function() { t.className = 'toast'; }, 2200);
   }
 
-  // Tema
   function toggleTheme() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (dark) document.documentElement.removeAttribute('data-theme');
@@ -547,19 +571,16 @@ textarea{resize:vertical;min-height:60px}
   window.toggleTheme = toggleTheme;
   if (localStorage.getItem('regTheme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
 
-  // Sidebar toggle
   function openSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
   function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
   window.openSidebar = openSidebar; window.closeSidebar = closeSidebar;
 
-  // Status bar
   document.getElementById('statusDot').className = 'dot ' + (isLocal ? 'on' : 'off');
   document.getElementById('statusText').innerHTML = isLocal ? '<strong>Localhost</strong> — dados salvos no navegador' : '<strong>Navegador</strong> — dados salvos no localStorage';
 
   // ============================================================
-  // RENDERERS de cada etapa (mantidos iguais, apenas id16 modificado)
+  // RENDERERS (etapas 1-15 mantidas iguais)
   // ============================================================
-
   var R = {};
 
   R.id1 = function(mc) {
@@ -570,7 +591,7 @@ textarea{resize:vertical;min-height:60px}
       '<div class="grid-2">' + fg('Endereço', ti('endereco', 'Rua, número')) + fg('Bairro', ti('bairro', 'Bairro')) + '</div>' +
       '<div class="grid-3">' + fg('Município', ti('municipio', '')) + fg('UF', ti('uf', 'SP')) + fg('CEP', ti('cep', '00000-000')) + '</div>' +
       '<div class="grid-3">' + fg('Telefone', ti('telefone', '')) + fg('E-mail', ti('email', '')) + fg('FDE', ti('fde', '')) + '</div>' +
-      '<div class="grid-2">' + fg('U.A.', ti('ua', '')) + fg('URE', ti('ure', 'Ex.: Caieiras/SP')) + '</div>' +
+      '<div class="grid-2">' + fg('U.A.', ti('ua', '')) + fg('URE', ti('ure', 'Ex.: Guaratinguetá/SP')) + '</div>' +
       '</div>' +
       '<div class="card"><div class="card-title"><i class="fa-solid fa-calendar"></i> Atos Legais</div>' +
       '<div class="grid-2">' + fg('Data de Instalação', di('dataInstalacao')) + fg('Aprovação do Regimento', di('aprovacaoRegimento')) + '</div></div>' +
@@ -864,10 +885,10 @@ textarea{resize:vertical;min-height:60px}
       '</div></div>' + navBtns(true, true) + '</div>';
   };
 
-  // Etapa 16: Gerar documento — AGORA COM RELOAD DE DADOS
+  // ============================================================
+  // ETAPA 16 — Gerar Documento COMPLETO e PAGINADO
+  // ============================================================
   R.id16 = function(mc) {
-    // Recarregar os dados ao entrar na etapa 16 para que o resumo
-    // sempre reflita o que está salvo no localStorage.
     replaceDataFromStorage();
 
     var resumo = '<div class="info-grid">' +
@@ -888,6 +909,7 @@ textarea{resize:vertical;min-height:60px}
       '<button class="btn btn-gold" onclick="generateDocument()" style="font-size:.92rem;padding:12px 40px"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Regimento Completo</button>' +
       '<button class="btn btn-outline" onclick="reloadDataAndRefresh()"><i class="fa-solid fa-rotate"></i> Recarregar dados</button>' +
       '</div></div>' +
+      '<div class="page-counter hidden" id="pageCounter"></div>' +
       '<div class="doc-actions hidden" id="docActions">' +
       '<button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>' +
       '<button class="btn btn-success" onclick="copyDoc()"><i class="fa-solid fa-copy"></i> Copiar</button>' +
@@ -898,7 +920,6 @@ textarea{resize:vertical;min-height:60px}
       navBtns(true, false) + '</div>';
   };
 
-  // Função para recarregar dados e atualizar a página
   window.reloadDataAndRefresh = function() {
     replaceDataFromStorage();
     render();
@@ -906,20 +927,29 @@ textarea{resize:vertical;min-height:60px}
   };
 
   // ============================================================
-  // Geração do documento — AGORA com recarga forçada
+  // GERAÇÃO DO DOCUMENTO COMPLETO — PAGINADO A4
   // ============================================================
   function generateDocument() {
-    // Garantir que a versão mais recente de DATA esteja persistida antes
-    // de recarregar. Assim, a geração nunca volta para os valores padrão.
     clearTimeout(saveTimer);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
-    } catch (e) {}
-
-    // Recarregar os dados do localStorage no momento da geração.
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA)); } catch (e) {}
     replaceDataFromStorage();
+
     var d = DATA;
     var p = document.getElementById('docPaper');
+
+    // Helpers
+    function art(n, t) { return '<p class="artigo"><strong>Art. ' + n + '</strong> – ' + t + '</p>'; }
+    function artS(n, t) { return '<p class="artigo"><strong>Art. ' + n + '</strong> – <em>' + t + '</em></p>'; }
+    function inc(n, t) { return '<p class="inciso">' + n + ' – ' + t + '</p>'; }
+    function ali(n, t) { return '<p class="alinea">' + n + ' – ' + t + '</p>'; }
+    function par(n, t) { return '<p class="paragrafo">Parágrafo ' + n + ' – ' + t + '</p>'; }
+    function parU(t) { return '<p class="paragrafo">Parágrafo único – ' + t + '</p>'; }
+    function tit(n, t) { return '<h2 class="doc-titulo">TÍTULO ' + n + '<br>' + t + '</h2>'; }
+    function cap(n, t) { return '<h3 class="doc-capitulo">Capítulo ' + n + '<br>' + t + '</h3>'; }
+    function sec(n, t) { return '<h4 class="doc-secao">Seção ' + n + ' – ' + t + '</h4>'; }
+    function sep() { return '<hr class="doc-separator">'; }
+    function ptext(t) { return '<p style="text-align:justify;margin:2mm 0">' + t + '</p>'; }
+    function pcenter(t) { return '<p class="centro">' + t + '</p>'; }
 
     var turnosStr = (d.turnos || []).map(function(t) {
       return {manha:'Manhã', tarde:'Tarde', noite:'Noite', integral:'Integral'}[t] || t;
@@ -944,13 +974,13 @@ textarea{resize:vertical;min-height:60px}
 
     var projs = [];
     if (d.projReforco) projs.push('Reforço e recuperação');
-    if (d.projAcel) projs.push('Aceleração');
-    if (d.projLab) projs.push('Laboratórios');
-    if (d.projPesq) projs.push('Pesquisa');
+    if (d.projAcel) projs.push('Aceleração de estudos');
+    if (d.projLab) projs.push('Laboratórios e salas ambiente');
+    if (d.projPesq) projs.push('Grupos de estudo e pesquisa');
     if (d.projCult) projs.push('Cultura e lazer');
     if (d.projSemCult) projs.push('Semana Cultural');
-    if (d.projAfro) projs.push('Cultura afro-brasileira e indígena');
-    if (d.projMulher) projs.push('Violência contra a Mulher');
+    if (d.projAfro) projs.push('Valorização cultura afro-brasileira e indígena');
+    if (d.projMulher) projs.push('Combate à Violência contra a Mulher');
     if (d.projDH) projs.push('Direitos Humanos');
     if (d.projMigr) projs.push('Migrante e Refugiado');
     if (d.projSalaLeit) projs.push('Sala de Leitura');
@@ -961,59 +991,122 @@ textarea{resize:vertical;min-height:60px}
     if (d.projPDDE) projs.push('PDDE');
     if (d.projPDDEP) projs.push('PDDE Paulista');
 
-    function art(n, t) { return '<p class="artigo"><strong>Art. ' + n + '</strong> - ' + t + '</p>'; }
-    function inc(n, t) { return '<p class="inciso">' + n + ' - ' + t + '</p>'; }
-    function par(n, t) { return '<p class="paragrafo">Par. ' + n + ' - ' + t + '</p>'; }
-    function tit(n, t) { return '<h2 class="doc-titulo">TÍTULO ' + n + '<br>' + t + '</h2>'; }
-    function cap(n, t) { return '<h3 class="doc-capitulo">Capítulo ' + n + '<br>' + t + '</h3>'; }
-    function sec(n, t) { return '<h4 class="doc-secao">Seção ' + n + ' - ' + t + '</h4>'; }
+    var idiomas = [];
+    var idMap = {ingles:'Inglês',espanhol:'Espanhol',frances:'Francês',alemao:'Alemão',italiano:'Italiano',mandarim:'Mandarim',japones:'Japonês',libras:'Libras',portugues:'Português para migrantes'};
+    (d.celIdiomas || []).forEach(function(c){ if(idMap[c]) idiomas.push(idMap[c]); });
 
+    // Constrói o HTML completo do documento
     var html = '';
-    html += '<h1 class="doc-title">REGIMENTO ESCOLAR</h1>';
-    html += '<h1 class="doc-subtitle">VERSÃO ATUALIZADA - 2026</h1>';
 
-    // Sumário
-    html += '<div style="margin-bottom:1.5rem"><p style="font-weight:700;font-size:1rem;margin-bottom:.4rem">SUMÁRIO</p>';
-    html += '<p class="sumario-item">IDENTIFICAÇÃO DA UNIDADE ESCOLAR</p>';
-    html += '<p class="sumario-item">ATOS LEGAIS</p>';
-    html += '<p class="sumario-item">MODALIDADES VINCULADAS</p>';
-    html += '<p class="sumario-item">EQUIPE GESTORA</p>';
-    var titulos = ['I - Disposições Preliminares','II - Organização do Ensino','III - Gestão Democrática','IV - Avaliação','V - Org. Técnico-Administrativa','VI - Vida Escolar','VII - Disposições Finais','VIII - Disposições Transitórias'];
-    for (var i = 0; i < titulos.length; i++) {
-      html += '<p class="sumario-item">TÍTULO ' + titulos[i] + '</p>';
-    }
-    html += '</div><hr style="margin:1.5rem 0">';
+    // ===================== CAPA =====================
+    html += '<div class="doc-page">';
+    html += '<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:200mm;text-align:center">';
+    html += '<h1 class="doc-title" style="font-size:22pt;margin-bottom:6mm">REGIMENTO ESCOLAR</h1>';
+    html += '<h1 class="doc-subtitle" style="font-size:10pt;margin-bottom:12mm">VERSÃO ATUALIZADA – 2026</h1>';
+    html += '<p style="font-size:14pt;font-weight:600;margin-bottom:4mm">' + esc(d.nomeEscola || '________________________________') + '</p>';
+    html += '<p style="font-size:11pt;color:#5a554a;margin-bottom:2mm">' + esc(d.endereco || '') + ' – ' + esc(d.bairro || '') + '</p>';
+    html += '<p style="font-size:11pt;color:#5a554a;margin-bottom:2mm">' + esc(d.municipio || '') + '/' + esc(d.uf || 'SP') + ' – CEP ' + esc(d.cep || '') + '</p>';
+    html += '<p style="font-size:11pt;color:#5a554a;margin-bottom:8mm">Tel.: ' + esc(d.telefone || '') + ' | E-mail: ' + esc(d.email || '') + '</p>';
+    html += '<p style="font-size:10pt;color:#888;margin-bottom:2mm">CIE: ' + esc(d.cie || '___') + ' | U.A.: ' + esc(d.ua || '___') + ' | FDE: ' + esc(d.fde || '___') + '</p>';
+    html += '<p style="font-size:10pt;color:#888">URE: ' + esc(d.ure || '___') + '</p>';
+    html += '</div>';
+    html += '<div class="doc-page-number">1</div>';
+    html += '</div>';
 
-    // Identificação
-    html += '<p style="font-weight:700;margin-bottom:.5rem">IDENTIFICAÇÃO</p>';
-    html += '<p><b>Escola:</b> ' + esc(d.nomeEscola || '________________________') + '</p>';
-    html += '<p><b>Ato:</b> ' + esc(d.atoAutorizacao || '___') + ' | <b>CIE:</b> ' + esc(d.cie || '___') + ' | <b>U.A.:</b> ' + esc(d.ua || '___') + ' | <b>FDE:</b> ' + esc(d.fde || '___') + '</p>';
-    html += '<p><b>Município:</b> ' + esc(d.municipio || '___') + '/' + esc(d.uf || 'SP') + ' | <b>Endereço:</b> ' + esc(d.endereco || '___') + '</p>';
-    html += '<p><b>Telefone:</b> ' + esc(d.telefone || '___') + ' | <b>E-mail:</b> ' + esc(d.email || '___') + '</p>';
-    html += '<p style="font-weight:700;margin:1rem 0 .4rem">ATOS LEGAIS</p>';
-    html += '<p><b>Instalação:</b> ' + esc(d.dataInstalacao || '___') + ' | <b>Regimento:</b> ' + esc(d.aprovacaoRegimento || '___') + '</p>';
-    html += '<p><b>Cursos:</b> ' + esc(cursosStr) + '</p>';
-    if (d.educacaoEspecial) html += '<p>Educação Especial · Educação Inclusiva</p>';
-    if (d.pei) html += '<p>Programa Ensino Integral (PEI)</p>';
-    if (modais.length) {
-      html += '<p style="font-weight:700;margin:1rem 0 .4rem">MODALIDADES</p><p>' + esc(modais.join(', ')) + '</p>';
-    }
-    html += '<p style="font-weight:700;margin:1rem 0 .4rem">EQUIPE GESTORA</p>';
-    html += '<p><b>Diretor(a):</b> ' + esc(d.diretor || '___') + ' | <b>Vice:</b> ' + esc(d.viceDiretor || '___') + ' | <b>Coord.:</b> ' + esc(d.professorCoordenador || '___') + '</p>';
+    // ===================== SUMÁRIO =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+    html += '<p class="centro negrito" style="font-size:14pt;margin-bottom:8mm">SUMÁRIO</p>';
+    html += sep();
 
-    html += '<hr style="margin:1.5rem 0">';
+    html += '<p class="sumario-titulo">IDENTIFICAÇÃO DA UNIDADE ESCOLAR</p>';
+    html += '<p class="sumario-titulo">ATOS LEGAIS</p>';
+    html += '<p class="sumario-titulo">EQUIPE GESTORA</p>';
+    html += '<p class="sumario-titulo">MODALIDADES VINCULADAS</p>';
+    html += sep();
 
-    // Corpo do regimento (versão resumida mas completa)
-    html += tit('I','DAS DISPOSIÇÕES PRELIMINARES');
-    html += cap('I','Da Caracterização da Escola');
-    html += art('1','Esta unidade escolar é mantida pelo Poder Público Estadual e administrada pela SEDUC-SP, com base na Constituição, LDBEN 9.394/96, ECA 8.069/90, BNCC, DCN e Currículo Paulista.');
-    html += par('único','Oferece ' + esc(cursosStr) + ', denominada ' + esc(d.nomeEscola || '___') + '. Funciona em ' + esc(turnosStr) + '.');
-    html += art('2','O currículo disporá de atividades alinhadas às vocações, desejos e realidades dos estudantes, estimulando autonomia, protagonismo e desenvolvimento integral.');
-    html += art('3','Regimento construído democraticamente, submetido ao Conselho de Escola e aprovado pela URE.');
-    html += cap('II','Dos Objetivos');
-    html += art('4','Finalidade: pleno desenvolvimento, cidadania e qualificação para o trabalho.');
-    html += par('único','Compromisso com formação integral: intelectual, física, afetiva, social, ética, moral e simbólica.');
-    html += art('5','Objetivos:');
+    html += '<p class="sumario-titulo">TÍTULO I – Das Disposições Preliminares</p>';
+    html += '<p class="sumario-cap">Capítulo I – Da Caracterização da Escola</p>';
+    html += '<p class="sumario-cap">Capítulo II – Dos Objetivos da Educação Escolar</p>';
+    html += '<p class="sumario-cap">Capítulo III – Da Organização e Funcionamento da Escola</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Dos Cursos</p>';
+    html += '<p class="sumario-sec">Seção I – Dos fins e objetivos do Ensino Fundamental</p>';
+    html += '<p class="sumario-sec">Seção II – Dos fins e objetivos do Ensino Médio</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO II – Da Gestão Democrática e Participativa</p>';
+    html += '<p class="sumario-cap">Capítulo I – Dos Princípios</p>';
+    html += '<p class="sumario-cap">Capítulo II – Das Instituições Escolares</p>';
+    html += '<p class="sumario-cap">Capítulo III – Dos Colegiados</p>';
+    html += '<p class="sumario-sec">Seção I – Do Conselho de Escola</p>';
+    html += '<p class="sumario-sec">Seção II – Dos Conselhos de Ano/Série/Termo</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Dos Direitos e Deveres</p>';
+    html += '<p class="sumario-sec">Seção I – Dos Direitos e Deveres da Direção, Docentes e Servidores</p>';
+    html += '<p class="sumario-sec">Seção II – Dos Direitos e Deveres dos Pais e/ou Responsáveis</p>';
+    html += '<p class="sumario-sec">Seção III – Dos Direitos à Defesa</p>';
+    html += '<p class="sumario-sec">Seção IV – Da Responsabilidade Individual e Coletiva</p>';
+    html += '<p class="sumario-cap">Capítulo V – Do Plano de Gestão da Escola</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO III – Do Processo de Avaliação</p>';
+    html += '<p class="sumario-cap">Capítulo I – Dos Princípios</p>';
+    html += '<p class="sumario-cap">Capítulo II – Da Avaliação Institucional</p>';
+    html += '<p class="sumario-cap">Capítulo III – Da Avaliação do Ensino e da Aprendizagem</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Da Recuperação Contínua</p>';
+    html += '<p class="sumario-cap">Capítulo V – Da Recuperação Semestral</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO IV – Da Organização e Desenvolvimento do Ensino</p>';
+    html += '<p class="sumario-cap">Capítulo I – Da caracterização</p>';
+    html += '<p class="sumario-cap">Capítulo II – Dos Níveis, Cursos e Modalidades de Ensino</p>';
+    html += '<p class="sumario-cap">Capítulo III – Dos Currículos</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Da Progressão Continuada e dos Ciclos de Aprendizagens</p>';
+    html += '<p class="sumario-cap">Capítulo V – Da Progressão Regular e Parcial</p>';
+    html += '<p class="sumario-cap">Capítulo VI – Da Educação Especial</p>';
+    html += '<p class="sumario-cap">Capítulo VII – Do Ensino Integral</p>';
+    html += '<p class="sumario-cap">Capítulo VIII – Dos Projetos Especiais</p>';
+    html += '<p class="sumario-cap">Capítulo IX – Do Estágio Profissional</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO V – Da Organização Técnico-Administrativa</p>';
+    html += '<p class="sumario-cap">Capítulo I – Da Caracterização</p>';
+    html += '<p class="sumario-cap">Capítulo II – Do Núcleo de Direção</p>';
+    html += '<p class="sumario-cap">Capítulo III – Do Núcleo Técnico Pedagógico</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Do Núcleo Administrativo</p>';
+    html += '<p class="sumario-cap">Capítulo V – Do Núcleo Operacional</p>';
+    html += '<p class="sumario-cap">Capítulo VI – Do Corpo Docente</p>';
+    html += '<p class="sumario-cap">Capítulo VII – Do Corpo Discente</p>';
+    html += '<p class="sumario-cap">Capítulo VIII – Das Atribuições</p>';
+    html += '<p class="sumario-cap">Capítulo IX – Das Competências</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO VI – Da Organização da Vida Escolar</p>';
+    html += '<p class="sumario-cap">Capítulo I – Da Caracterização</p>';
+    html += '<p class="sumario-cap">Capítulo II – Das Formas de Ingresso, Classificação e Reclassificação</p>';
+    html += '<p class="sumario-cap">Capítulo III – Da Adaptação de Estudos</p>';
+    html += '<p class="sumario-cap">Capítulo IV – Da Avaliação de Competências</p>';
+    html += '<p class="sumario-cap">Capítulo V – Do Aproveitamento de Estudos</p>';
+    html += '<p class="sumario-cap">Capítulo VI – Da Frequência e Compensação de Ausências</p>';
+    html += '<p class="sumario-cap">Capítulo VII – Da Promoção, Retenção e da Recuperação</p>';
+    html += '<p class="sumario-cap">Capítulo VIII – Da Reconsideração e Recursos dos Resultados Finais</p>';
+    html += '<p class="sumario-cap">Capítulo IX – Da Equivalências de Estudos</p>';
+    html += '<p class="sumario-cap">Capítulo X – Do Voluntariado</p>';
+    html += '<p class="sumario-cap">Capítulo XI – Da Expedição de Documentos de Vida Escolar dos Alunos</p>';
+
+    html += '<p class="sumario-titulo">TÍTULO VII – Das Disposições Gerais</p>';
+    html += '<div class="doc-page-number">2</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO I =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('I', 'DAS DISPOSIÇÕES PRELIMINARES');
+    html += sep();
+
+    html += cap('I', 'Da Caracterização da Escola');
+    html += art('1º', esc(d.nomeEscola || '...') + ', funciona à ' + esc(d.endereco || '...') + ', mantida pelo Poder Público Estadual, vinculada ao Sistema Estadual de Ensino, com base nos dispositivos constitucionais vigentes, nos princípios da educação inclusiva e na forma do que dispõem a Lei de Diretrizes e Bases da Educação Nacional e o Estatuto da Criança e do Adolescente, está jurisdicionada à Unidade Regional de Ensino de ' + esc(d.ure || '...') + '.');
+    html += parU('A Escola foi criada pela ' + esc(d.atoAutorizacao || 'Resolução SE nº ...') + ', publicada no Diário Oficial do Estado de São Paulo, na qual funciona em ' + esc(turnosStr) + ', os cursos: ' + esc(cursosStr) + (d.pei ? ' (inserida no Programa Ensino Integral da Secretaria de Estado de Educação de São Paulo)' : '') + '.');
+    html += art('2º', 'O Regimento Escolar da Unidade Escolar é submetido à apreciação do Conselho de Escola e aprovado pela Unidade Regional de Ensino.');
+
+    html += cap('II', 'Dos Objetivos da Educação Escolar');
+    html += art('3º', 'A educação escolar, inspirada nos princípios de liberdade e nos ideais de solidariedade humana, tem por finalidade o pleno desenvolvimento do educando, seu preparo para o exercício da cidadania e os meios para progredir no trabalho e em estudos posteriores, elevando, sistematicamente, a qualidade de ensino oferecido aos educandos, formando cidadãos conscientes de seus direitos e deveres, promovendo a integração escola-comunidade, proporcionando um ambiente favorável ao estudo e ao ensino e estimulando a participação protagonista, bem como a atuação solidária junto à comunidade.');
+    html += art('4º', 'Os objetivos do ensino da Escola convergem para os fins mais amplos da educação nacional, expressos na Lei 9.394, de 20 de dezembro de 1.996:');
     html += inc('I', esc(d.objetivo1));
     html += inc('II', esc(d.objetivo2));
     html += inc('III', esc(d.objetivo3));
@@ -1022,153 +1115,423 @@ textarea{resize:vertical;min-height:60px}
     html += inc('VI', esc(d.objetivo6));
     html += inc('VII', esc(d.objetivo7));
     html += inc('VIII', esc(d.objetivo8));
-    html += cap('III','Da Organização e Funcionamento');
-    html += art('6','Organizada para atender necessidades socioeducacionais.');
-    html += par('1','Funciona em ' + esc(d.turnosDiurnos || '2') + ' turnos diurnos e ' + esc(d.turnosNoturnos || '1') + ' noturno.');
-    html += art('7','Carga horária mínima em ' + esc(d.diasLetivos || '200') + ' dias de efetivo trabalho escolar.');
-    html += art('8','Atividades: presenciais, com mediação tecnológica e ensino híbrido.');
-    html += par('1','Aula on-line via vídeos, e-books, simuladores e plataformas digitais.');
 
-    html += tit('II','DA ORGANIZAÇÃO E DESENVOLVIMENTO DO ENSINO');
-    html += cap('I','Da Caracterização');
-    html += art('9','Compreende: níveis, cursos, modalidades, currículos, progressão continuada/parcial, retenção, projetos especiais e estágio.');
-    html += art('10','Ensino Fundamental: presencial com integração tecnológica.');
-    html += art('11','Ensino Médio: ensino híbrido (presencial + on-line).');
-    html += cap('II','Dos Níveis, Cursos e Modalidades');
-    html += sec('I','Etapas da Educação Básica');
-    html += art('12','Oferece cursos em conformidade com a legislação, BNCC, Currículo Paulista e normas SEDUC-SP.');
-    if (d.educacaoInfantil) {
-      html += sec('II','Educação Infantil');
-      html += art('13','Primeira etapa, desenvolvimento integral da criança.');
-      html += par('1','Creche (0-3a11m) e Pré-Escola (4-5a11m).');
-    }
-    if (d.ensinoFundamental) {
-      html += sec('III','Ensino Fundamental');
-      html += art('14','Etapa obrigatória, 9 anos, progressão continuada.');
-      html += par('3','Ciclos: Alfabetização (' + esc(d.efCicloAlf) + '); Intermediário (' + esc(d.efCicloInt) + '); Final (' + esc(d.efCicloFin) + ').');
-    }
-    if (d.ensinoMedio) {
-      html += sec('IV','Ensino Médio');
-      html += art('15','Etapa final, mínimo 3 anos.');
-      html += art('16','FGB + Itinerários Formativos.');
-      html += art('17','Progressão parcial possível.');
-    }
-    if (d.eja) {
-      html += sec('V','EJA');
-      html += art('18','Para quem não teve acesso na idade própria.');
-    }
-    if (d.educacaoProfissional) {
-      html += sec('VII','Educação Profissional');
-      html += art('21','Conforme legislação específica, DCN, CEE e SEDUC.');
-    }
-    if (d.educacaoEspecial) {
-      html += sec('VIII','Educação Especial Inclusiva');
-      html += art('23','Modalidade transversal, integrada ao ensino regular.');
-      html += art('24','Elegíveis: deficiência, TEA, AH/SD.');
-      html += art('25','Garantias: acesso, permanência, equidade, acessibilidade, Tecnologia Assistiva, AEE, Sala Recursos, Prof. Apoio, Libras, avaliação acessível, recuperação, formação integral.');
-    }
-    if (d.erer || d.edsg) {
-      html += sec('IX','ERER e EDSG');
-      html += art('37','Ações pedagógicas permanentes.');
-      html += art('38','Temas transversais do currículo.');
-    }
-    html += cap('III','Dos Currículos');
-    html += art('46','EF: Base Nacional Comum + Parte Diversificada. EM: FGB + Itinerários.');
-    html += art('47','Contempla: FGB, competências, Educação Digital, projetos pedagógicos.');
+    html += cap('III', 'Da Organização e Funcionamento da Escola');
+    html += art('5º', 'A Escola se organiza de modo a atender às necessidades socioeducacionais e de aprendizagem dos alunos, definindo as formas de utilização dos equipamentos, materiais didático-pedagógicos e demais recursos disponíveis em seu Plano de Gestão.');
+    html += art('6º', 'A carga horária mínima anual é de 800 (oitocentas) horas para o Ensino Fundamental e de 1.000 (mil) horas para o Ensino Médio, distribuídas por, no mínimo, ' + esc(d.diasLetivos || '200') + ' (duzentos) dias de efetivo trabalho escolar.');
+    html += parU('Consideram-se de efetivo trabalho escolar os dias em que forem desenvolvidas atividades regulares de aula ou outras programações didático-pedagógicas, planejadas pela Escola, orientadas por professores e com a frequência controlada dos alunos.');
 
-    html += cap('IV','Progressão Continuada');
-    html += art('63','Pressupõe obtenção de competências no ciclo.');
-    html += art('64','Adotada no Ensino Fundamental.');
-    html += cap('V','Progressão Parcial');
-    html += art('66','Para EF e EM, como mecanismo de recuperação.');
-    html += art('67','Até ' + esc(d.maxCompParc || '3') + ' componentes insatisfatórios.');
-    html += cap('VI','Retenção Parcial');
-    html += art('74','Mais de 3 componentes: repete série.');
-    html += cap('VII','Projetos Especiais');
-    html += art('75','Projetos anuais:');
-    for (var j = 0; j < projs.length; j++) {
-      var labels = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'];
-      html += inc(labels[j] || '-', projs[j]);
-    }
-    html += cap('VIII','Estágio');
-    html += art('76','Programas de estágio supervisionado.');
-    html += art('77','Caráter formativo.');
-    html += art('78','Plataforma Futuro Docente.');
+    html += cap('IV', 'Dos Cursos');
+    html += sec('I', 'Dos fins e objetivos do Ensino Fundamental');
+    html += art('7º', 'O Ensino Fundamental tem por objetivo a formação básica do cidadão mediante:');
+    html += inc('I', 'O desenvolvimento da capacidade de aprender tendo como meios básicos o pleno domínio da leitura, da escrita e do cálculo;');
+    html += inc('II', 'A compreensão do ambiente natural e social, do sistema político, das tecnologias, das artes e dos valores em que se fundamenta a sociedade;');
+    html += inc('III', 'O desenvolvimento da capacidade de aprendizagem, tendo em vista a aquisição de conhecimentos, habilidades e a formação de atitudes e valores;');
+    html += inc('IV', 'O fortalecimento dos vínculos da família, dos laços de solidariedade humana e de tolerância recíproca em que se assenta a vida social.');
 
-    html += tit('III','DA GESTÃO DEMOCRÁTICA');
-    html += cap('I','Princípios');
-    html += art('79','Gestão democrática e participativa.');
-    html += art('81','Participação, autonomia, transparência.');
-    html += cap('II','Instituições');
-    html += art('84','APM e Grêmio Estudantil.');
-    html += cap('III','Colegiados');
-    html += sec('I','Conselho de Escola');
-    html += art('88','Órgão consultivo e deliberativo.');
-    html += art('90','Eleito anualmente.');
-    html += sec('II','Conselhos de Classe');
-    html += art('92','Acompanhamento e avaliação coletiva.');
-    html += art('93','Diretor, PC, POC, professores, alunos (voz e voto).');
-    html += cap('IV','Convivencia');
-    html += art('96','Normas pautadas em dignidade, ética, diversidade, equidade.');
-    html += art('99','PMCE anual.');
-    html += cap('V','Direitos e Deveres');
-    html += sec('I','Equipe Gestora');
-    html += art('106','Deveres: legislação, acesso, gestão democrática, PMCE, ética.');
-    html += sec('II','Professores');
-    html += art('109','Deveres: planejar, garantir aprendizagem, registrar, PMCE, mediação.');
-    html += sec('IV','Pais');
-    html += art('113','Direitos: conhecer Regimento, informações, participar.');
-    html += art('114','Deveres: cumprir Regimento, acompanhar, atualizar dados.');
-    html += sec('V','Estudantes');
-    html += art('116','Direitos: educação, segurança, LGPD, Grêmio, garantias.');
-    html += art('117','Deveres: frequência, estudos, respeito, patrimônio, tecnologias.');
-    if (d.proibCel) {
-      html += art('118','Proibição de celulares (Lei 15.100/2025). Exceções: pedagógico, saúde.');
-    }
+    html += sec('II', 'Dos fins e objetivos do Ensino Médio');
+    html += art('8º', 'O Ensino Médio, etapa final da Educação Básica, com duração mínima de três anos, tem como finalidade:');
+    html += inc('I', 'A consolidação e o aprofundamento dos conhecimentos adquiridos no Ensino Fundamental, possibilitando o prosseguimento de estudos;');
+    html += inc('II', 'A preparação básica para o trabalho e a cidadania do educando, para continuar aprendendo de modo a ser capaz de se adaptar com flexibilidade a novas condições de ocupação e aperfeiçoamento posteriores;');
+    html += inc('III', 'O aprimoramento do educando como pessoa humana, incluindo a formação ética e o desenvolvimento da autonomia intelectual e do pensamento crítico;');
+    html += inc('IV', 'A compreensão dos fundamentos científico-tecnológicos dos processos produtivos, relacionando a teoria com a prática, no ensino de cada disciplina.');
 
-    html += tit('IV','DA AVALIAÇÃO');
-    html += cap('I','Princípios');
-    html += art('','Contínua, cumulativa, sistemática. Qualitativa sobre quantitativa.');
-    html += cap('III','Ensino e Aprendizagem');
-    html += art('','Escala ' + esc(d.escalaNotas) + '. Patamar: ≥' + esc(d.patamar) + '.');
-    html += cap('V','Recuperação');
-    html += art('','Contínua, paralela e intensiva.');
-
-    html += tit('V','DA ORGANIZAÇÃO TÉCNICO-ADMINISTRATIVA');
-    html += cap('I','Caracterização');
-    html += art('','Núcleo de Direção, Técnico-Pedagógico, Administrativo, Operacional, Corpo Docente, Corpo Discente.');
-
-    html += tit('VI','DA ORGANIZAÇÃO DA VIDA ESCOLAR');
-    html += cap('I','Caracterização');
-    html += art('','Acesso, permanência, qualidade e progressão.');
-    html += cap('VI','Adaptação Curricular');
-    html += art('','Para necessidades específicas, com Plano próprio.');
-    html += cap('VII','Documentos');
-    html += art('','Histórico Escolar, Certificados, Declarações. Registro e guarda conforme normas.');
-
-    html += tit('VII','DAS DISPOSIÇÕES FINAIS');
-    html += art('','Casos omissos: ' + esc(d.casosOmiss || 'Conselho de Escola') + ', com base na legislação.');
-    html += art('','Vigor a partir da aprovação pela URE.');
-
-    html += tit('VIII','DAS DISPOSIÇÕES TRANSITÓRIAS');
-    html += art('','Adequações e prazos conforme calendário, SEDUC-SP e URE.');
-
-    // Data e assinaturas
-    html += '<p style="text-align:center;margin-top:2.5rem;font-style:italic;color:#5a554a">' + esc(d.municipio || '___') + ', ___ de _____________ de 2026.</p>';
-    html += '<div style="margin-top:2.5rem;display:flex;justify-content:space-around">';
-    html += '<div style="text-align:center"><div style="border-top:1px solid #1a1610;width:180px;padding-top:.3rem;font-size:.8rem">Diretor(a) de Escola</div></div>';
-    html += '<div style="text-align:center"><div style="border-top:1px solid #1a1610;width:180px;padding-top:.3rem;font-size:.8rem">Presidente do Conselho</div></div>';
+    html += '<div class="doc-page-number">3</div>';
     html += '</div>';
 
+    // ===================== TÍTULO II =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('II', 'DA GESTÃO DEMOCRÁTICA DA ESCOLA');
+    html += sep();
+
+    html += cap('I', 'Dos Princípios');
+    html += art('9º', 'A gestão democrática da Escola, com observância dos princípios de autonomia, coerência, pluralismo de ideias e concepções pedagógicas e corresponsabilidade da comunidade escolar, faz-se mediante a:');
+    html += inc('I', 'Participação de seus profissionais na elaboração, implementação e avaliação da Proposta Pedagógica;');
+    html += inc('II', 'Participação dos diferentes segmentos da comunidade escolar – direção, professores, pais, alunos e funcionários – nos processos consultivos e decisórios, por meio do Conselho de Escola e Conselhos de Ano e Série, Grêmio Estudantil e Associação de Pais e Mestres – APM;');
+    html += inc('III', 'Autonomia da gestão pedagógica, administrativa e financeira, respeitadas as diretrizes e normas vigentes;');
+    html += inc('IV', 'Participação da comunidade escolar, por meio do Conselho de Escola, nos processos de escolha ou indicação de profissionais para o exercício de funções e postos de trabalho, respeitada a legislação vigente;');
+    html += inc('V', 'Administração dos recursos financeiros, por meio da elaboração, execução e avaliação do respectivo plano de aplicação, devidamente aprovado pelos órgãos ou instituições escolares competentes, obedecida a legislação específica para gastos e prestação de contas de recursos públicos;');
+    html += inc('VI', 'Transparência nos procedimentos pedagógicos, administrativos e financeiros, garantindo-se a responsabilidade e o zelo comum na manutenção e otimização do uso, aplicação e distribuição adequada dos recursos públicos;');
+    html += inc('VII', 'Valorização da escola enquanto espaço privilegiado de execução do processo educacional.');
+
+    html += art('10', 'No exercício de sua autonomia, em seus aspectos administrativos, financeiros e pedagógicos, visando ao fortalecimento da gestão a serviço da comunidade, a Escola deve:');
+    html += inc('I', 'Formular, implementar e avaliar coletivamente sua Proposta Pedagógica e o seu Plano de Gestão;');
+    html += inc('II', 'Constituir e implementar o funcionamento do Conselho de Escola, dos Conselhos de Ano e Série, da Associação de Pais e Mestres e do Grêmio Estudantil;');
+    html += inc('III', 'Garantir a participação da comunidade escolar, por meio do Conselho de Escola, nos processos de escolha ou indicação de profissionais para o exercício de funções, respeitada a legislação vigente;');
+    html += inc('IV', 'Administrar os recursos financeiros, por meio da elaboração, execução e avaliação do respectivo plano de aplicação, devidamente aprovado pelos órgãos competentes, obedecendo à legislação específica para gastos e prestação de contas de recursos públicos.');
+
+    html += cap('II', 'Das Instituições Escolares');
+    html += art('11', 'A Escola conta com as seguintes instituições escolares:');
+    html += inc('I', 'Associação de Pais e Mestres;');
+    html += inc('II', 'Grêmio Estudantil.');
+    html += par('1º', 'Cabe à Direção da Escola garantir a articulação da Associação de Pais e Mestres com o Conselho de Escola e criar condições para a organização dos alunos no Grêmio Estudantil.');
+    html += par('2º', 'A organização do Grêmio Estudantil e a eleição de seus representantes são feitas no decorrer do primeiro bimestre letivo e atendem à legislação em vigor.');
+    html += art('12', 'Outras instituições e associações podem ser criadas, desde que aprovadas pelo Conselho de Escola e explicitadas no Plano de Gestão.');
+    html += art('13', 'Todos os bens da Escola e de suas instituições juridicamente constituídas são patrimoniados e, sistematicamente, atualizados, cópias de seus registros são encaminhadas, anualmente, ao órgão de administração local.');
+
+    html += cap('III', 'Dos Colegiados');
+    html += art('14', 'A Escola conta com os seguintes órgãos colegiados:');
+    html += inc('I', 'Conselho de Escola, constituído nos termos da legislação;');
+    html += inc('II', 'Conselhos de Ano/Série/Termo, constituídos nos termos deste Regimento Escolar.');
+
+    html += sec('I', 'Do Conselho de Escola');
+    html += art('15', 'O Conselho de Escola, articulado ao Núcleo de Direção, constitui-se em colegiado de natureza consultiva e deliberativa, formado por representantes de todos os segmentos da comunidade escolar e tem como princípios gerais:');
+    html += inc('I', 'Zelar pelo avanço do processo democrático;');
+    html += inc('II', 'Auxiliar no aprimoramento do processo de ensino e de aprendizagem.');
+    html += art('16', 'O Conselho de Escola toma suas decisões, respeitando os princípios e diretrizes da política educacional, Proposta Pedagógica da Escola e legislação vigente.');
+    html += art('17', 'Com a finalidade de dinamizar sua atuação e facilitar sua organização, o Conselho de Escola pode elaborar seu próprio estatuto, podendo delegar atribuições a comissões e subcomissões que, após ser aprovado, fará parte integrante deste Regimento Escolar.');
+    html += art('18', 'O Conselho de Escola, eleito anualmente, no primeiro mês letivo, tem um total mínimo de ' + esc(d.consMin || '20') + ' e máximo de ' + esc(d.consMax || '40') + ' componentes, mais o Diretor da Escola que o preside.');
+    html += par('1º', 'A composição obedece à seguinte proporcionalidade:');
+    html += ali('1', esc(d.consDoc || '40') + '% de docentes;');
+    html += ali('2', esc(d.consEsp || '5') + '% de especialistas;');
+    html += ali('3', esc(d.consFunc || '5') + '% dos demais funcionários;');
+    html += ali('4', esc(d.consPais || '25') + '% de pais de alunos;');
+    html += ali('5', esc(d.consAlu || '25') + '% de alunos.');
+    html += par('2º', 'Os componentes do Conselho de Escola são escolhidos entre os seus pares, mediante processo eletivo.');
+    html += par('3º', 'Cada segmento elege também dois suplentes, que substituem os membros efetivos em suas ausências e impedimentos.');
+    html += par('4º', 'Os representantes dos alunos têm sempre direito à voz e voto, salvo nos assuntos que, por força legal, sejam restritos aos que estiverem no gozo da capacidade civil.');
+    html += par('5º', 'São atribuições do Conselho de Escola:');
+    html += inc('I', 'Deliberar sobre: a) Diretrizes e metas da Unidade Escolar; b) Alternativas de solução para os problemas de natureza administrativa e pedagógica; c) Projetos de atendimento psicopedagógicos e material aos alunos; d) Programas especiais visando à integração escola-família-comunidade; e) Criação e regulamentação das instituições auxiliares; f) Prioridades para aplicação de recursos da escola e das instituições escolares; g) As penalidades disciplinares a que estiverem sujeitos os alunos da unidade escolar, nos termos deste Regimento Escolar.');
+    html += inc('II', 'Elaborar o Calendário e apreciar o Regimento Escolar, observadas as normas do Conselho Estadual de Educação e a legislação pertinente;');
+    html += inc('III', 'Apreciar os relatórios anuais da Escola, analisando seu desempenho em face às diretrizes e metas estabelecidas.');
+    html += par('6º', 'Nenhum dos membros do Conselho de Escola pode acumular votos, não sendo, também, permitidos os votos por procuração.');
+    html += par('7º', 'O Conselho de Escola deve reunir-se, ordinariamente, ' + esc(d.consReun || '2 vezes por semestre') + ' e, extraordinariamente, por convocação do Diretor ou por proposta de, no mínimo, 1/3 de seus membros.');
+    html += par('8º', 'As Reuniões ordinárias devem constar do Calendário Escolar, e para as reuniões extraordinárias, os membros são convocados, com antecedência mínima de 48 horas, mediante edital contendo data, horário, local e a respectiva pauta.');
+    html += par('9º', 'As deliberações constam de ata, que são tornadas públicas e aprovadas por maioria simples, presentes a maioria absoluta de seus membros.');
+
+    html += '<div class="doc-page-number">4</div>';
+    html += '</div>';
+
+    // ===================== CONSELHOS DE ANO/SÉRIE + DIREITOS =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += sec('II', 'Dos Conselhos de Ano/Série/Termo');
+    html += art('19', 'Os Conselhos de Ano/Série/Termo, enquanto colegiados responsáveis pelo processo coletivo de acompanhamento e avaliação do ensino e da aprendizagem, organizam-se de forma a:');
+    html += inc('I', 'Possibilitar a inter-relação entre professores e alunos, entre turnos e entre Anos/Séries/Termos;');
+    html += inc('II', 'Propiciar o debate permanente sobre o processo de ensino e de aprendizagem;');
+    html += inc('III', 'Favorecer a integração e sequência dos conteúdos curriculares de cada Ano/Série/Termo;');
+    html += inc('IV', 'Orientar o processo de gestão do ensino.');
+    html += art('20', 'Os Conselhos de Ano/Série/Termo são presididos pelo Diretor da Escola, e constituídos por:');
+    html += inc('I', 'Todos os professores do mesmo Ano e série;');
+    html += inc('II', 'Coordenador de Gestão Pedagógica (Geral).');
+    html += parU('Os Conselhos contam com a participação de alunos de cada turma, independentemente de sua idade.');
+    html += art('21', 'Os Conselhos de Ano/Série/Termo reúnem-se, ordinariamente, uma vez por bimestre ou quando convocados pelo Diretor de Escola.');
+    html += art('22', 'São atribuições dos Conselhos de Ano/Série/Termo:');
+    html += inc('I', 'Avaliar o rendimento da turma, confrontando os resultados da aprendizagem relativos aos diferentes componentes curriculares;');
+    html += inc('II', 'Analisar o desempenho dos alunos identificando seus avanços e dificuldades em atingir os objetivos propostos;');
+    html += inc('III', 'Analisar a eficácia do processo de avaliação desenvolvido e da pertinência dos instrumentos de avaliação utilizados;');
+    html += inc('IV', 'Identificar as causas de eventuais distorções no processo ensino-aprendizagem, propondo alternativas para corrigi-las;');
+    html += inc('V', 'Identificar os alunos com rendimento insuficiente e estabelecer os procedimentos a serem desenvolvidos objetivando a sua recuperação;');
+    html += inc('VI', 'Identificar, entre os alunos com rendimento satisfatório, os superdotados, estabelecendo os procedimentos a serem adotados, objetivando promover enriquecimento curricular aos mesmos;');
+    html += inc('VII', 'Propor e acompanhar os projetos de recuperação dos alunos;');
+    html += inc('VIII', 'Decidir sobre as atividades de compensação de ausências;');
+    html += inc('IX', 'Encaminhar, a critério da Secretaria de Estado de Educação, alunos para os projetos de recuperação intensiva, quando houver;');
+    html += inc('X', 'Emitir parecer conclusivo pela promoção, progressão parcial ou pela permanência do aluno na mesma série ou termo, ao final de cada série ou termo do Ensino Médio;');
+    html += inc('XI', 'Analisar os casos de reclassificação de alunos, de acordo com a legislação vigente, emitindo parecer;');
+    html += inc('XII', 'Analisar os pedidos de reconsideração de resultados finais, emitindo parecer.');
+
+    html += cap('IV', 'Dos direitos e deveres da Direção da Escola, Corpo Docente, Servidores, Funcionários, Alunos e seus Responsáveis');
+    html += sec('I', 'Dos Direitos e Deveres da Direção, Docentes e Servidores');
+    html += art('23', 'Aos servidores e funcionários em exercício na Escola aplicam-se, quanto aos direitos, deveres e regime disciplinar, as disposições contidas no Estatuto dos Funcionários Públicos, Estatuto Magistério/SP e demais normas supervenientes.');
+
+    html += sec('II', 'Dos Direitos e Deveres dos Alunos e de seus Responsáveis');
+    html += art('24', 'Os pais ou responsáveis pelos alunos, como participantes do processo educativo, têm direito a:');
+    html += inc('I', 'Receber informações sobre a vida escolar de seus filhos;');
+    html += inc('II', 'Apresentar sugestões e críticas quanto ao processo educativo, à Direção da Escola, ao Conselho de Escola ou à Associação de Pais e Mestres;');
+    html += inc('III', 'Participar, como membros eleitos, do Conselho de Escola e da Associação de Pais e Mestres;');
+    html += inc('IV', 'Participar da definição das propostas educacionais da Escola.');
+
+    html += art('25', 'Os alunos, além do que estiver previsto na legislação, têm direito a:');
+    html += inc('I', 'Igualdade de condições para o acesso, permanência e aprendizagem bem-sucedida na escola;');
+    html += inc('II', 'Ter respeitada sua crença religiosa e sua cultura;');
+    html += inc('III', 'Ter assegurado o respeito aos direitos individuais e suas liberdades fundamentais;');
+    html += inc('IV', 'Ter asseguradas as condições necessárias ao desenvolvimento de suas potencialidades;');
+    html += inc('V', 'Regime escolar especial para o atendimento de mãe lactante, estudantes impossibilitados de frequentar as aulas em razão de tratamento de saúde ou de condição de saúde que impossibilite o acesso à Escola, quando devidamente comprovados os impedimentos;');
+    html += inc('VI', 'Recorrer dos resultados das avaliações de seu desempenho;');
+    html += inc('VII', 'Participar das reuniões do Conselho de Ano, Série e Termo;');
+    html += inc('VIII', 'Formular petições ou representar sobre assuntos pertinentes a sua vida escolar;');
+    html += inc('IX', 'Receber educação em um ambiente saudável e seguro;');
+    html += inc('X', 'Receber atenção especial na forma adequada às suas necessidades, caso seja aluno com necessidades especiais;');
+    html += inc('XI', 'Usufruir de um ambiente de aprendizagem apropriado e incentivador, livre de discriminação, constrangimentos ou intolerância;');
+    html += inc('XII', 'Receber atenção e respeito de colegas, professores, funcionários e colaboradores da escola, independentemente de idade, sexo, raça/etnia, credo, religião, origem social, nacionalidade, necessidades especiais, estado civil, orientação sexual ou crenças políticas;');
+    html += inc('XIII', 'Receber informações sobre as aulas, programas disponíveis na escola e oportunidades de participar em projetos especiais;');
+    html += inc('XIV', 'Ter acesso ao Boletim Escolar disponível na Secretaria Escolar Digital e demais informações sobre seu progresso educativo;');
+    html += inc('XV', 'Ser informado, com a devida antecedência, sobre a possibilidade de ser encaminhado para programa de recuperação;');
+    html += inc('XVI', 'Ser informado sobre a possibilidade de recorrer em caso de reprovação escolar;');
+    html += inc('XVII', 'Ter garantida a confidencialidade das informações de caráter pessoal ou acadêmicas registradas e armazenadas pelo sistema escolar, salvo em casos de risco ao ambiente escolar ou em atendimento a requerimento de órgãos oficiais competentes;');
+    html += inc('XVIII', 'Organizar, promover e participar de Grêmio Estudantil;');
+    html += inc('XIX', 'Participar da publicação e da circulação de jornais ou boletins informativos escolares, desde que produzidos com responsabilidade e métodos jornalísticos;');
+    html += inc('XX', 'Ter assegurado o ingresso e a posse de materiais de uso pessoal na escola, exceto nos casos em que representem perigo para si ou para os outros ou que perturbem o ambiente escolar;');
+    html += inc('XXI', 'Ser informado pela Direção da Escola sobre as condutas consideradas apropriadas e quais as que podem resultar em sanções disciplinares;');
+    html += inc('XXII', 'Ser informado sobre procedimentos para recorrer de decisões administrativas da Direção sobre seus direitos e responsabilidades;');
+    html += inc('XXIII', 'Estar acompanhado por seus pais ou responsável em reuniões e audiências que tratem de seus interesses;');
+    html += inc('XXIV', 'Afixar avisos no mural, sempre acatando os regulamentos estabelecidos pela Escola, sendo proibida a veiculação de conteúdos difamatórios, obscenos, preconceituosos, racistas, discriminatórios, comerciais, de cunho partidário ou que promovam a apologia ao crime;');
+    html += inc('XXV', 'Ser acompanhado pelos pais ou responsável em seu aproveitamento e frequência escolares.');
+    html += parU('A Escola não pode fazer solicitações de materiais que impeçam a frequência de alunos às atividades escolares ou venham a sujeitá-los à discriminação ou constrangimento de qualquer ordem.');
+
+    html += '<div class="doc-page-number">5</div>';
+    html += '</div>';
+
+    // ===================== NOME SOCIAL + DEVERES =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += art('26', 'A Escola, em respeito à cidadania, aos direitos humanos, à diversidade, ao pluralismo e à dignidade humana, inclui, a pedido dos interessados, além do nome civil, o nome social de travestis e transexuais nos registros escolares internos.');
+    html += par('1º', 'Entende-se por nome civil aquele registrado na certidão de nascimento.');
+    html += par('2º', 'Entende-se por nome social aquele adotado pela pessoa e conhecido e identificado na comunidade.');
+    html += par('3º', 'Em se tratando de alunos menores de idade, é necessária a manifestação expressa dos pais ou responsáveis, autorizando a inclusão do nome social.');
+    html += par('4º', 'O nome social é usual na forma de tratamento, e acompanha o nome civil nos registros e documentos escolares internos.');
+    html += par('5º', 'No Histórico Escolar, no Certificado de Conclusão e no Diploma constará somente o nome civil.');
+
+    html += art('27', 'Os pais ou responsáveis pelos alunos, como participantes do processo educativo, têm o dever de:');
+    html += inc('I', 'Matricular seus filhos em estabelecimento de ensino oficial;');
+    html += inc('II', 'Acompanhar o aproveitamento, assiduidade e progresso do aluno;');
+    html += inc('III', 'Manter endereço residencial e telefone atualizados na Secretaria da Escola;');
+    html += inc('IV', 'Participar das reuniões de pais e mestres;');
+    html += inc('V', 'Comparecer à Escola quando solicitado pelos gestores escolares.');
+
+    html += art('28', 'Os alunos, além do que dispõe a legislação em vigor, têm o dever de:');
+    html += inc('I', 'Contribuir, em sua esfera de atuação, para o desenvolvimento do processo educativo;');
+    html += inc('II', 'Não portar material que represente perigo para si ou para os demais;');
+    html += inc('III', 'Não participar de movimentos de indisciplina coletiva;');
+    html += inc('IV', 'Respeitar os bens materiais dos colegas;');
+    html += inc('V', 'Portar o material escolar necessário ao desenvolvimento das atividades escolares;');
+    html += inc('VI', 'Frequentar a Escola regular e pontualmente, realizando os esforços necessários para progredir nas diversas áreas de sua educação;');
+    html += inc('VII', 'Comparecer à Escola devidamente uniformizado;');
+    html += inc('VIII', 'Ser respeitoso e cortês para com colegas, diretores, professores, funcionários e colaboradores da escola, independentemente de idade, sexo, raça/etnia, cor, credo, religião, origem social, nacionalidade, condição física ou emocional, necessidades especiais, estado civil, orientação sexual ou crenças políticas;');
+    html += inc('IX', 'Contribuir para a criação e manutenção de um ambiente de aprendizagem colaborativo e seguro;');
+    html += inc('X', 'Abster-se de condutas que neguem, ameacem ou de alguma forma interfiram negativamente no livre exercício dos direitos dos membros da comunidade escolar;');
+    html += inc('XI', 'Respeitar e cuidar do prédio, equipamentos e símbolos escolares, ajudando a preservá-lo, cooperando para a boa conservação do mobiliário e materiais didáticos;');
+    html += inc('XII', 'Compartilhar com a Direção da Escola informações sobre questões que possam colocar em risco a saúde, a segurança e o bem-estar da comunidade escolar;');
+    html += inc('XIII', 'Utilizar meios pacíficos na resolução de conflitos;');
+    html += inc('XIV', 'Ajudar a manter o ambiente escolar livre de bebidas alcoólicas, drogas ilícitas, substâncias tóxicas e armas;');
+    html += inc('XV', 'Observar as disposições vigentes sobre entrada e saída das classes e demais dependências da Escola;');
+    html += inc('XVI', 'Indenizar e/ou reparar o prejuízo quando produzir dano material à Escola.');
+
+    html += '<div class="doc-page-number">6</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO III — AVALIAÇÃO =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('III', 'DO PROCESSO DE AVALIAÇÃO');
+    html += sep();
+
+    html += cap('I', 'Dos Princípios');
+    html += ptext('A avaliação do processo de ensino e de aprendizagem é contínua, cumulativa, sistemática e integrada, devendo prevalecer aspectos qualitativos sobre os quantitativos e os resultados ao longo do período sobre os de eventuais provas finais.');
+
+    html += cap('II', 'Da Avaliação Institucional');
+    html += ptext('A avaliação institucional será desenvolvida em consonância com as diretrizes da Secretaria de Estado da Educação, contemplando os aspectos pedagógicos, administrativos e financeiros da Escola.');
+
+    html += cap('III', 'Da Avaliação do Ensino e da Aprendizagem');
+    html += ptext('A avaliação da aprendizagem será processada de modo contínuo e cumulativo, com prevalência dos aspectos qualitativos e de rendimento sobre os quantitativos, utilizando a escala de ' + esc(d.escalaNotas || '0 a 10') + ', sendo considerado satisfatório o patamar igual ou superior a ' + esc(d.patamar || '5') + '.');
+
+    html += cap('IV', 'Da Recuperação Contínua');
+    if (d.recCont) {
+      html += ptext('A recuperação contínua é parte integrante do processo de ensino e de aprendizagem, desenvolvida paralelamente ao processo de avaliação, com o objetivo de sanar as dificuldades detectadas.');
+    }
+
+    html += cap('V', 'Da Recuperação Semestral');
+    if (d.recPar || d.recInt) {
+      html += ptext('A recuperação semestral destina-se a oportunizar aos alunos que não atingiram o grau de aproveitamento satisfatório, em quaisquer dos componentes curriculares, a recuperação de seus resultados.');
+    }
+
+    html += '<div class="doc-page-number">7</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO IV — ORG. ENSINO =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('IV', 'DA ORGANIZAÇÃO E DESENVOLVIMENTO DO ENSINO');
+    html += sep();
+
+    html += cap('I', 'Da caracterização');
+    html += ptext('A organização e o desenvolvimento do ensino compreendem os níveis, cursos e modalidades, currículos, progressão continuada e dos ciclos de aprendizagens, progressão regular e parcial, educação especial, ensino integral, projetos especiais e estágio profissional.');
+
+    html += cap('II', 'Dos Níveis, Cursos e Modalidades de Ensino');
+    if (d.educacaoInfantil) {
+      html += ptext('<strong>Educação Infantil:</strong> Primeira etapa da educação básica, com a finalidade integral desenvolvimento da criança de até 5 anos e 11 meses, em suas dimensões física, psicológica, intelectual e social. Etapas: Creche (0 a 1 ano e 6 meses), Maternal (1 ano e 7 meses a 3 anos e 11 meses), Pré-Escola (4 a 5 anos e 11 meses).');
+    }
+    if (d.ensinoFundamental) {
+      html += ptext('<strong>Ensino Fundamental:</strong> Etapa obrigatória da educação básica, com duração de 9 (nove) anos, organizada em ciclos: Alfabetização (' + esc(d.efCicloAlf) + '), Intermediário (' + esc(d.efCicloInt) + '), Final (' + esc(d.efCicloFin) + '). Áreas do conhecimento: Linguagens, Matemática, Ciências da Natureza, Ciências Humanas e Ensino Religioso.');
+    }
+    if (d.ensinoMedio) {
+      html += ptext('<strong>Ensino Médio:</strong> Etapa final da Educação Básica, com duração mínima de 3 anos, composto pela Formação Geral Básica (FGB) e Itinerários Formativos. Progressão parcial admitida conforme legislação vigente.');
+    }
+    if (d.eja) {
+      html += ptext('<strong>Educação de Jovens e Adultos (EJA):</strong> Destinada àqueles que não tiveram acesso ou continuidade de estudos no ensino fundamental e médio na idade própria.');
+    }
+    if (d.educacaoProfissional) {
+      html += ptext('<strong>Educação Profissional:</strong> Conforme legislação específica, oferece qualificação profissional, formação continuada e habilitações técnicas.');
+    }
+
+    html += cap('III', 'Dos Currículos');
+    html += ptext('O currículo do Ensino Fundamental é composto pela Base Nacional Comum Curricular (BNCC) e pela Parte Diversificada. O currículo do Ensino Médio é composto pela Formação Geral Básica (FGB) e pelos Itinerários Formativos. Contempla Educação Digital, Pensamento Computacional, e temas transversais como ERER e EDSG.');
+
+    html += cap('IV', 'Da Progressão Continuada e dos Ciclos de Aprendizagens');
+    if (d.progContEF) {
+      html += ptext('A progressão continuada é adotada no Ensino Fundamental, pressupondo a obtenção das competências previstas para cada ciclo de aprendizagem.');
+    }
+
+    html += cap('V', 'Da Progressão Regular e Parcial');
+    if (d.progParcEF || d.progParcEM) {
+      html += ptext('A progressão parcial é admitida como mecanismo de recuperação, permitindo ao aluno avançar com até ' + esc(d.maxCompParc || '3') + ' componentes curriculares insatisfatórios, desde que cumpridos os procedimentos de acompanhamento e avaliação.');
+    }
+
+    html += cap('VI', 'Da Educação Especial');
+    if (d.educacaoEspecial) {
+      html += ptext('A Educação Especial é uma modalidade transversal a todos os níveis, etapas e modalidades de ensino, garantindo o acesso, a permanência e a aprendizagem de estudantes com deficiência, Transtorno do Espectro Autista (TEA) e Altas Habilidades/Superdotação. Garantias incluem: Acessibilidade, Tecnologia Assistiva, AEE (Sala de Recursos Multifuncionais ou Modalidade Itinerante), Profissional de Apoio Escolar, profissionais de Libras, Desenho Universal para a Aprendizagem (DUA), e atendimento domiciliar quando necessário.');
+    }
+
+    html += cap('VII', 'Do Ensino Integral');
+    if (d.pei) {
+      html += ptext('A Escola participa do Programa Ensino Integral (PEI) da Secretaria de Estado da Educação de São Paulo, ampliando a jornada escolar com atividades diversificadas.');
+    }
+
+    html += cap('VIII', 'Dos Projetos Especiais');
+    if (projs.length > 0) {
+      html += ptext('A Escola desenvolve os seguintes projetos especiais: ' + projs.join(', ') + '.');
+    }
+
+    html += cap('IX', 'Do Estágio Profissional');
+    if (d.estagio) {
+      html += ptext('A Escola oferece programas de estágio supervisionado, com caráter formativo, utilizando a Plataforma Futuro Docente.');
+    }
+
+    html += '<div class="doc-page-number">8</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO V — ORG. TÉCNICO-ADMINISTRATIVA =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('V', 'DA ORGANIZAÇÃO TÉCNICO-ADMINISTRATIVA');
+    html += sep();
+
+    html += cap('I', 'Da Caracterização');
+    html += ptext('A organização técnico-administrativa da Escola compreende os seguintes núcleos: Núcleo de Direção, Núcleo Técnico Pedagógico, Núcleo Administrativo, Núcleo Operacional, Corpo Docente e Corpo Discente.');
+
+    html += cap('II', 'Do Núcleo de Direção');
+    html += ptext('O Núcleo de Direção é composto pelo(a) Diretor(a) de Escola e pelo(a) Vice-Diretor(a), responsáveis pela gestão pedagógica, administrativa e financeira da Unidade Escolar.');
+
+    html += cap('III', 'Do Núcleo Técnico Pedagógico');
+    html += ptext('O Núcleo Técnico Pedagógico é composto pelo(a) Professor(a) Coordenador(a) e demais especialistas, responsáveis pelo apoio pedagógico aos docentes e pela coordenação do processo de ensino e aprendizagem.');
+
+    html += cap('IV', 'Do Núcleo Administrativo');
+    html += ptext('O Núcleo Administrativo é responsável pela documentação escolar, controle patrimonial, gestão de recursos materiais e financeiros.');
+
+    html += cap('V', 'Do Núcleo Operacional');
+    html += ptext('O Núcleo Operacional é responsável pela zeladoria, limpeza, alimentação escolar e manutenção das instalações.');
+
+    html += cap('VI', 'Do Corpo Docente');
+    html += ptext('O Corpo Docente é constituído pelos professores efetivos e contratados que atuam nos diferentes componentes curriculares oferecidos pela Escola.');
+
+    html += cap('VII', 'Do Corpo Discente');
+    html += ptext('O Corpo Discente é constituído por todos os estudantes regularmente matriculados nos cursos e modalidades oferecidos pela Escola.');
+
+    html += cap('VIII', 'Das Atribuições');
+    html += ptext('As atribuições de cada segmento seguem as disposições do Estatuto dos Funcionários Públicos, Estatuto Magistério/SP, legislação vigente e este Regimento Escolar.');
+
+    html += cap('IX', 'Das Competências');
+    html += ptext('As competências de cada núcleo e segmento são definidas conforme a legislação vigente, o Plano de Gestão e a Proposta Pedagógica da Escola.');
+
+    html += '<div class="doc-page-number">9</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO VI — VIDA ESCOLAR =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('VI', 'DA ORGANIZAÇÃO DA VIDA ESCOLAR');
+    html += sep();
+
+    html += cap('I', 'Da Caracterização');
+    html += ptext('A organização da vida escolar compreende as formas de ingresso, classificação e reclassificação, adaptação de estudos, avaliação de competências, aproveitamento de estudos, frequência e compensação de ausências, promoção, retenção e recuperação, reconsideração e recursos, equivalências, voluntariado e expedição de documentos.');
+
+    html += cap('II', 'Das Formas de Ingresso, Classificação e Reclassificação');
+    html += ptext('O ingresso na Escola se dá mediante matrícula, atendendo à legislação vigente e às normas da Secretaria de Estado da Educação. A classificação e reclassificação seguem critérios definidos no Plano de Gestão.');
+
+    html += cap('III', 'Da Adaptação de Estudos');
+    html += ptext('A adaptação de estudos será processada conforme a legislação vigente, respeitando-se o histórico escolar do aluno.');
+
+    html += cap('IV', 'Da Avaliação de Competências');
+    html += ptext('A avaliação de competências será realizada conforme as diretrizes da BNCC e do Currículo Paulista.');
+
+    html += cap('V', 'Do Aproveitamento de Estudos');
+    html += ptext('O aproveitamento de estudos será reconhecido conforme a legislação vigente, mediante análise do histórico escolar e avaliação de competências.');
+
+    html += cap('VI', 'Da Frequência e Compensação de Ausências');
+    html += ptext('A frequência mínima obrigatória é de ' + esc(d.freqMin || '75') + '% da carga horária. A compensação de ausências será decidida pelo Conselho de Ano/Série/Termo.');
+    if (d.compAus) {
+      html += ptext('As atividades de compensação de ausências serão definidas pelo Conselho de Classe.');
+    }
+
+    html += cap('VII', 'Da Promoção, Retenção e da Recuperação');
+    html += ptext('A promoção obedece aos critérios de avaliação estabelecidos neste Regimento. A retenção ocorrerá quando o aluno não atingir os objetivos propostos, após esgotadas as possibilidades de recuperação.');
+    if (d.recCont) html += ptext('A recuperação contínua é parte integrante do processo de ensino e aprendizagem.');
+    if (d.recPar) html += ptext('A recuperação paralela é oferecida aos alunos com rendimento insuficiente.');
+    if (d.recInt) html += ptext('A recuperação intensiva será oferecida conforme orientação da SEDUC-SP.');
+
+    html += cap('VIII', 'Da Reconsideração e Recursos dos Resultados Finais');
+    html += ptext('O pedido de reconsideração dos resultados finais será dirigido ao Conselho de Ano/Série/Termo, no prazo de ' + esc(d.recPrazo || '5') + ' dias úteis após a divulgação dos resultados.');
+    if (d.recSuperior) {
+      html += ptext('O recurso a instâncias superiores caberá após esgotada a instância escolar.');
+    }
+
+    html += cap('IX', 'Da Equivalências de Estudos');
+    html += ptext('As equivalências de estudos serão reconhecidas conforme a legislação vigente.');
+
+    html += cap('X', 'Do Voluntariado');
+    html += ptext('A Escola incentivará ações voluntárias desenvolvidas pela comunidade escolar em benefício do processo educativo.');
+
+    html += cap('XI', 'Da Expedição de Documentos de Vida Escolar dos Alunos');
+    html += ptext('A Escola expedirá os seguintes documentos: Histórico Escolar, Certificados, Declarações e demais documentos previstos na legislação vigente.');
+
+    html += '<div class="doc-page-number">10</div>';
+    html += '</div>';
+
+    // ===================== TÍTULO VII — DISPOSIÇÕES FINAIS =====================
+    html += '<div class="doc-page">';
+    html += '<div class="doc-page-header">' + esc(d.nomeEscola || '') + ' — Regimento Escolar 2026</div>';
+
+    html += tit('VII', 'DAS DISPOSIÇÕES GERAIS');
+    html += sep();
+    html += ptext('Os casos omissos neste Regimento Escolar serão resolvidos pelo ' + esc(d.casosOmiss || 'Conselho de Escola') + ', com base na legislação vigente.');
+    html += ptext('Este Regimento Escolar entra em vigor na data de sua aprovação pela Unidade Regional de Ensino.');
+    html += ptext('Ficam revogadas as disposições em contrário.');
+
+    html += sep();
+    html += pcenter('<em>' + esc(d.municipio || '___') + ', ___ de _____________ de 2026.</em>');
+
+    html += '<div style="margin-top:15mm;display:flex;justify-content:space-around">';
+    html += '<div style="text-align:center"><div style="border-top:1px solid #1a1610;width:180px;padding-top:3mm;font-size:10pt">' + esc(d.diretor || '________________________') + '<br>Diretor(a) de Escola</div></div>';
+    html += '<div style="text-align:center"><div style="border-top:1px solid #1a1610;width:180px;padding-top:3mm;font-size:10pt">________________________<br>Presidente do Conselho de Escola</div></div>';
+    html += '</div>';
+
+    html += '<div class="doc-page-number">11</div>';
+    html += '</div>';
+
+    // Renderiza
     p.innerHTML = html;
+
+    // Conta páginas e exibe
+    var pages = p.querySelectorAll('.doc-page');
+    var counter = document.getElementById('pageCounter');
+    counter.innerHTML = '<i class="fa-solid fa-file-lines"></i> Documento gerado com <strong>' + pages.length + ' páginas</strong> (formato A4)';
+    counter.classList.remove('hidden');
+
     document.getElementById('docOutput').classList.add('visible');
     document.getElementById('docActions').classList.remove('hidden');
-    toast('Regimento gerado com os dados preenchidos!', 'success');
+    toast('Regimento gerado — ' + pages.length + ' páginas!', 'success');
     setTimeout(function() { document.getElementById('docOutput').scrollIntoView({behavior:'smooth'}); }, 300);
   }
   window.generateDocument = generateDocument;
 
-  // Garantia adicional: salva o estado atual antes de sair/recarregar a página.
   window.addEventListener('beforeunload', function() {
     clearTimeout(saveTimer);
     persistData();
@@ -1187,11 +1550,20 @@ textarea{resize:vertical;min-height:60px}
   function downloadHTML() {
     var conteudo = document.getElementById('docPaper').innerHTML;
     var htmlCompleto = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Regimento 2026</title>' +
-      '<style>body{font-family:Georgia,serif;line-height:1.7;font-size:11pt;padding:2cm;max-width:210mm;margin:0 auto}' +
-      'h1{font-size:20pt;text-align:center}h2{font-size:14pt;text-align:center;margin:2rem 0 .3rem;text-transform:uppercase}' +
-      'h3{font-size:12pt;margin:1.5rem 0 .1rem}h4{font-size:11pt;font-style:italic;margin:1rem 0 .1rem;color:#8b6914}' +
-      'p.artigo{margin:.4rem 0;text-align:justify;text-indent:2rem}.inciso{margin:.2rem 0 .2rem 2.5rem}.paragrafo{margin:.2rem 0 .2rem 2.5rem;font-style:italic}' +
-      '@media print{body{padding:1.5cm}}</style></head><body>' + conteudo + '</body></html>';
+      '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">' +
+      '<style>body{font-family:"EB Garamond",Georgia,serif;line-height:1.8;font-size:12pt;max-width:210mm;margin:0 auto}' +
+      '.doc-page{width:210mm;min-height:297mm;padding:25mm 30mm 30mm 25mm;margin:0 auto 1rem;background:#fff;position:relative;page-break-after:always;box-sizing:border-box}' +
+      '.doc-page:last-child{page-break-after:auto}' +
+      '.doc-page-number{position:absolute;bottom:15mm;left:0;right:0;text-align:center;font-size:10pt;color:#5a554a}' +
+      '.doc-page-header{text-align:center;font-size:8pt;color:#888;margin-bottom:8mm;border-bottom:0.5pt solid #ccc;padding-bottom:3mm}' +
+      'h1.doc-title{font-size:22pt;font-weight:700;text-align:center;margin-bottom:2mm}h1.doc-subtitle{font-size:10pt;text-align:center;color:#5a554a;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8mm;padding-bottom:5mm;border-bottom:2px solid #e8e2d6}' +
+      'h2.doc-titulo{font-size:14pt;font-weight:700;text-align:center;margin-top:8mm;margin-bottom:3mm;text-transform:uppercase}h3.doc-capitulo{font-size:12pt;font-weight:600;margin-top:6mm;margin-bottom:2mm}' +
+      'h4.doc-secao{font-size:11pt;font-weight:600;font-style:italic;margin-top:5mm;margin-bottom:2mm;color:#8b6914}' +
+      'p.artigo{margin:2mm 0;text-align:justify;text-indent:1.5rem}p.artigo strong{font-weight:700}' +
+      '.inciso{margin:1mm 0 1mm 2rem;text-align:justify}.alinea{margin:1mm 0 1mm 3.5rem;text-align:justify}.paragrafo{margin:1mm 0 1mm 2rem;text-align:justify;font-style:italic}' +
+      '.doc-separator{border:none;border-top:1px solid #e8e2d6;margin:6mm 0}.centro{text-align:center}.negrito{font-weight:700}' +
+      '.sumario-item{margin:1mm 0;padding-left:1rem;font-size:10pt;color:#5a554a}.sumario-titulo{font-weight:700;font-size:11pt;margin:3mm 0 1mm}.sumario-cap{padding-left:1.5rem;font-size:10pt;color:#5a554a;margin:.5mm 0}.sumario-sec{padding-left:3rem;font-size:9pt;color:#777;margin:.3mm 0}' +
+      '@media print{body{padding:0}.doc-page{margin:0;box-shadow:none}@page{size:A4;margin:0}}</style></head><body>' + conteudo + '</body></html>';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([htmlCompleto], {type:'text/html'}));
     a.download = 'Regimento_2026.html';
@@ -1216,9 +1588,6 @@ textarea{resize:vertical;min-height:60px}
     }
   }
 
-  // ============================================================
-  // Inicialização
-  // ============================================================
   render();
 
 })();
